@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Balasar Village</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;text-align:center;background:#fff8e1;margin:0}
+header{background:#ff9800;color:white;padding:40px 20px}
+h1{font-size:32px;margin:0}
+.card{background:white;margin:20px;padding:20px;border-radius:15px;box-shadow:0 2px 10px #ccc}
+button{background:#ff9800;color:white;border:none;padding:12px 25px;border-radius:20px;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+<h1>Welcome to Balasar</h1>
+<p>Gujarat ka Sundar Gaon</p>
+</header>
+<div class="card">
+<h2>Hamara Gaon Balasar</h2>
+<p>Balasar ek pyara sa gaon hai. Yaha ke log bahut acche hai.</p>
+<button>Explore Balasar</button>
+</div>
+<div class="card">
+<h3>Gaon ki Khas Baatein</h3>
+<p>🌾 Kheti | 🛕 Mandir | 🏫 School | 🤝 Pyare Log</p>
+</div>
+<p>Made with ❤️ in Balasar</p>
+</body>
+  </html>
