@@ -3,114 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Otaku Haven オタク - Infinite Anime World</title>
+  <title>Otaku Haven オタク - By @Agni4x</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-    body {
-      background: #0d0b1a; color: #fff; overflow-x: hidden; padding-bottom: 85px;
-    }
+    body { background: #090712; color: #fff; overflow-x: hidden; padding-bottom: 95px; }
 
-    #liveBg {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      z-index: -1; pointer-events: none;
-    }
+    #liveBg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
+    /* Header */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(13, 11, 26, 0.95); backdrop-filter: blur(12px);
-      padding: 15px 20px; border-bottom: 1px solid #28234a;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: rgba(9, 7, 18, 0.96); backdrop-filter: blur(12px);
+      padding: 12px 18px; border-bottom: 1px solid #2b1d3d;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .brand { font-size: 1.4rem; font-weight: 800; color: #ff2e97; }
-    .brand span { color: #00f5ff; font-size: 1.1rem; }
-    .badge-time {
-      background: #1a1633; border: 1px solid #ff2e97; padding: 5px 12px;
-      border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: #00f5ff;
+    .brand { font-size: 1.35rem; font-weight: 800; color: #ff2e4c; }
+    .brand span { color: #00f5ff; font-size: 1rem; }
+    .live-pill {
+      background: #1a1126; border: 1px solid #ff2e4c; padding: 4px 11px;
+      border-radius: 20px; font-size: 0.75rem; font-weight: 700; color: #00f5ff;
+      display: flex; align-items: center; gap: 6px;
     }
+    .dot { width: 8px; height: 8px; background: #00ff88; border-radius: 50%; animation: blink 1.4s infinite; }
+    @keyframes blink { 50% { opacity: 0.3; } }
 
+    /* CREATOR @Agni4x HERO SHOWCASE BOX */
+    .creator-box {
+      max-width: 560px; margin: 14px auto;
+      background: linear-gradient(145deg, #1b0d18, #120d24);
+      border: 2px solid #ff2e4c; border-radius: 16px; padding: 14px;
+      display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 0 22px rgba(255, 46, 76, 0.35);
+    }
+    .creator-box img {
+      width: 95px; height: 95px; object-fit: cover; border-radius: 12px;
+      border: 2px solid #ff2e4c; flex-shrink: 0;
+    }
+    .creator-tag {
+      display: inline-block; background: #ff2e4c; color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 12px; margin-bottom: 5px;
+    }
+    .creator-title { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .creator-sub { font-size: 0.78rem; color: #ccc; margin-top: 3px; line-height: 1.35; }
+
+    /* Navigation */
     nav {
-      display: flex; gap: 10px; padding: 12px 20px; overflow-x: auto;
-      background: rgba(20, 17, 40, 0.9); border-bottom: 1px solid #241f42;
+      display: flex; gap: 8px; padding: 11px 16px; overflow-x: auto;
+      background: #100c1f; border-bottom: 1px solid #261d40; border-top: 1px solid #261d40;
     }
     nav button {
-      background: #1c1836; color: #d0cce8; border: 1px solid #322b5e;
-      padding: 8px 16px; border-radius: 20px; font-weight: 600; cursor: pointer;
-      white-space: nowrap; transition: 0.3s;
+      background: #1c1633; color: #d0cce8; border: 1px solid #35295e;
+      padding: 8px 15px; border-radius: 20px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; font-size: 0.84rem; transition: 0.25s;
     }
-    nav button.active, nav button:hover {
-      background: linear-gradient(90deg, #ff2e97, #9d4edd); color: #fff; border-color: transparent;
+    nav button.active {
+      background: linear-gradient(90deg, #ff2e4c, #9d4edd); color: #fff; border-color: transparent;
     }
 
-    .container { max-width: 1000px; margin: auto; padding: 20px; }
-    .section-title {
-      text-align: center; font-size: 1.35rem; font-weight: 800; margin: 10px 0 20px; color: #fff;
-    }
+    .container { max-width: 980px; margin: auto; padding: 16px; }
+    .section-title { text-align: center; font-size: 1.25rem; font-weight: 800; margin: 6px 0 16px; }
     .section-title::after {
-      content: ''; display: block; width: 60px; height: 3px;
-      background: linear-gradient(90deg, #ff2e97, #00f5ff); margin: 8px auto 0; border-radius: 3px;
+      content: ''; display: block; width: 50px; height: 3px;
+      background: linear-gradient(90deg, #ff2e4c, #00f5ff); margin: 6px auto 0; border-radius: 3px;
     }
 
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px;
+    /* HINDI ANIME SONG LIST */
+    .song-box {
+      background: #151129; border: 1px solid #35295e; border-radius: 15px; padding: 16px; max-width: 620px; margin: auto;
     }
+    .now-playing {
+      background: linear-gradient(135deg, #261224, #151129); border: 1px solid #ff2e4c;
+      border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 14px;
+    }
+    .controls { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
+    .ctrl-btn {
+      background: #ff2e4c; border: none; color: #fff; padding: 8px 16px;
+      border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.84rem;
+    }
+    .song-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 12px; background: #1c1736; border: 1px solid #2e2657;
+      border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: 0.2s;
+    }
+    .song-item:hover, .song-item.playing { border-color: #00f5ff; background: #261e47; }
+    .char-badge {
+      background: rgba(0, 245, 255, 0.15); border: 1px solid #00f5ff; color: #00f5ff;
+      font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 8px; display: inline-block; margin-top: 4px;
+    }
+
+    /* INFINITE ANIME & CHARACTERS */
+    .filter-bar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-btn {
+      background: #1a1633; border: 1px solid #342c66; color: #ccc;
+      padding: 6px 14px; border-radius: 16px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active { background: #00f5ff; color: #000; border-color: #00f5ff; }
+    .search-row { display: flex; gap: 8px; margin-bottom: 15px; }
+    .search-row input {
+      flex: 1; padding: 11px 14px; border-radius: 10px; border: 1px solid #352d66;
+      background: #17142e; color: #fff; font-size: 0.9rem; outline: none;
+    }
+    .search-row button {
+      padding: 11px 18px; border-radius: 10px; border: none; background: #ff2e4c;
+      color: #fff; font-weight: 700; cursor: pointer;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 13px; }
     .card {
-      background: rgba(25, 21, 48, 0.95); border: 1px solid #2f2859;
-      border-radius: 14px; overflow: hidden; transition: 0.3s;
+      background: #17142e; border: 1px solid #2e2759; border-radius: 12px;
+      overflow: hidden; transition: 0.25s; cursor: pointer; position: relative;
     }
-    .card:hover { transform: translateY(-4px); border-color: #00f5ff; }
-    .card img { width: 100%; height: 220px; object-fit: cover; display: block; background: #16132b; }
-    .card-info { padding: 10px; }
-    .card-title { font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-sub { font-size: 0.76rem; color: #00f5ff; margin-top: 3px; }
-    .dl-btn {
-      display: block; width: 100%; margin-top: 8px; padding: 7px; text-align: center;
-      background: #ff2e97; color: #fff; text-decoration: none; border-radius: 8px;
-      font-size: 0.78rem; font-weight: 700; border: none; cursor: pointer;
+    .card:hover { transform: translateY(-4px); border-color: #ff2e4c; }
+    .card img { width: 100%; height: 210px; object-fit: cover; display: block; background: #120f24; }
+    .badge-rank {
+      position: absolute; top: 8px; left: 8px; background: rgba(255,46,76,0.92);
+      padding: 2px 8px; border-radius: 8px; font-size: 0.72rem; font-weight: 800;
+    }
+    .card-info { padding: 9px; }
+    .card-title { font-size: 0.86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-sub { font-size: 0.74rem; color: #00f5ff; margin-top: 3px; }
+
+    /* HINDI DIALOGUES & VS BATTLES */
+    .box { background: #17142e; border: 1px solid #352d66; border-radius: 15px; padding: 18px; max-width: 580px; margin: 0 auto 18px; text-align: center; }
+    .vs-fighters { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+    .fighter { background: #1f1a3d; border: 1px solid #342c66; border-radius: 12px; padding: 12px; cursor: pointer; }
+    .fighter:hover { border-color: #00f5ff; }
+    .vs-badge { background: #ff2e4c; font-weight: 900; padding: 8px 10px; border-radius: 50%; font-size: 0.85rem; }
+    .bar-bg { height: 11px; background: #262047; border-radius: 10px; overflow: hidden; display: flex; margin-top: 12px; }
+    .bar-left { background: #ff2e4c; height: 100%; transition: 0.4s; }
+    .bar-right { background: #00f5ff; height: 100%; transition: 0.4s; }
+
+    .btn-primary {
+      display: block; width: 100%; padding: 11px; margin-top: 12px;
+      background: linear-gradient(90deg, #ff2e4c, #9d4edd); border: none;
+      border-radius: 10px; color: #fff; font-weight: 700; cursor: pointer;
     }
 
-    .box {
-      background: rgba(24, 20, 46, 0.95); border: 1px solid #352d66;
-      border-radius: 16px; padding: 22px; max-width: 550px; margin: 0 auto 25px; text-align: center;
+    /* MODAL */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 300;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
-    .vibe-btn {
-      display: block; width: 100%; padding: 12px; margin: 8px 0;
-      background: #211c3d; border: 1px solid #3c336e; color: #fff;
-      border-radius: 10px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+    .modal-content {
+      background: #17142e; border: 1px solid #ff2e4c; border-radius: 16px;
+      max-width: 440px; width: 100%; padding: 18px; text-align: center; max-height: 85vh; overflow-y: auto;
     }
-    .vibe-btn:hover { background: #322a5c; border-color: #00f5ff; }
-    #vibeResult { margin-top: 15px; font-size: 1.1rem; font-weight: 800; color: #ff2e97; }
+    .modal-content img { width: 140px; height: 195px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+    .hidden { display: none !important; }
 
-    .cat-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
-    .cat-btn {
-      padding: 8px 14px; background: #211c3d; border: 1px solid #3c336e;
-      color: #fff; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
+    /* MINI PLAYER */
+    .mini-player {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 200;
+      width: 92%; max-width: 500px; background: rgba(24, 15, 36, 0.96);
+      border: 1px solid #ff2e4c; border-radius: 40px; padding: 8px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 0 20px rgba(255,46,76,0.45);
     }
-    .cat-btn.active { background: #00f5ff; color: #000; border-color: #00f5ff; }
-
-    .load-btn {
-      display: block; width: 100%; max-width: 280px; margin: 22px auto 0;
-      padding: 12px; background: linear-gradient(90deg, #ff2e97, #9d4edd);
-      border: none; border-radius: 25px; color: #fff; font-weight: 700; cursor: pointer;
-    }
-
-    .quote-text { font-size: 1.05rem; font-style: italic; color: #e2def7; line-height: 1.5; margin-bottom: 12px; }
-    .quote-author { color: #00f5ff; font-weight: 700; font-size: 0.92rem; }
-    .loader { text-align: center; padding: 15px; font-weight: 700; color: #00f5ff; font-size: 0.9rem; }
-    .hidden { display: none; }
-
-    .music-bar {
-      position: fixed; bottom: 15px; right: 15px; z-index: 200;
-      background: #1a1536; border: 1px solid #ff2e97; border-radius: 40px;
-      padding: 8px 16px; display: flex; align-items: center; gap: 10px; cursor: pointer;
-      box-shadow: 0 0 15px rgba(255,46,151,0.4);
-    }
-    .disc {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: conic-gradient(#ff2e97, #00f5ff, #9d4edd, #ff2e97);
-      animation: spin 3s linear infinite;
-    }
-    .disc.paused { animation-play-state: paused; }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
@@ -119,88 +167,37 @@
 
   <header>
     <div class="brand">Otaku Haven <span>オタク</span></div>
-    <div class="badge-time" id="otakuLevel">☀️ Morning Weeb</div>
+    <div class="live-pill"><span class="dot"></span> <span id="liveCount">482 Online</span></div>
   </header>
 
+  <!-- CREATOR @Agni4x SHOWCASE BOX WITH ITACHI PHOTO -->
+  <div style="padding: 0 14px;">
+    <div class="creator-box">
+      <img src="itachi.jpg" onerror="this.src='https://myanimelist.net'" alt="Itachi Uchiha" />
+      <div>
+        <span class="creator-tag">🔥 Creator @Agni4x</span>
+        <div class="creator-title">Uchiha Itachi • Susanoo Edition</div>
+        <div class="creator-sub">"Har insaan apne gyan aur soch ke pinjare mein qaid hai." — Welcome to @Agni4x's Infinite Anime Zone!</div>
+      </div>
+    </div>
+  </div>
+
   <nav>
-    <button class="active" onclick="showTab('wallpapers', this)">🖼️ Endless Wallpapers & GIFs</button>
-    <button onclick="showTab('characters', this)">🔥 Infinite Characters</button>
-    <button onclick="showTab('quiz', this)">🎯 Vibe & Photo Quiz</button>
-    <button onclick="showTab('quotes', this)">💬 Unlimited Quotes</button>
+    <button class="active" onclick="showTab('songs', this)">🎵 Hindi Anime Vibe Songs</button>
+    <button onclick="showTab('explorer', this)">🔥 Infinite Anime & Chars</button>
+    <button onclick="showTab('dialogues', this)">💬 Hindi Anime Dialogues</button>
+    <button onclick="showTab('battles', this)">⚔️ VS Battles</button>
   </nav>
 
   <div class="container">
 
-    <!-- TAB 1: INFINITE WALLPAPERS & GIFS -->
-    <div id="tab-wallpapers">
-      <div class="section-title">🖼️ Endless HD Wallpapers & Live GIFs</div>
-      <div class="cat-bar">
-        <button class="cat-btn active" onclick="switchWallType('waifu', this)">HD Waifu Art</button>
-        <button class="cat-btn" onclick="switchWallType('maid', this)">Anime Girls</button>
-        <button class="cat-btn" onclick="switchWallType('raiden-shogun', this)">Raiden / Genshin</button>
-        <button class="cat-btn" onclick="switchWallType('gif', this)">Live Action GIFs</button>
-      </div>
-      <div class="grid" id="wallGrid"></div>
-      <div class="loader" id="wallLoader">⬇️ Niche scroll karein, aur photos apne aap aayengi...</div>
-      <button class="load-btn" onclick="loadWallpapers()">⬇️ Aur Photos Load Karein</button>
-    </div>
-
-    <!-- TAB 2: INFINITE ANIME CHARACTERS -->
-    <div id="tab-characters" class="hidden">
-      <div class="section-title">🔥 Never-Ending Anime Characters</div>
-      <div style="display:flex; gap:8px; margin-bottom:15px;">
-        <input type="text" id="charSearch" placeholder="Character search karein (e.g. Gojo, Itachi)..." style="flex:1; padding:12px; border-radius:10px; border:1px solid #352d66; background:#18142e; color:#fff;">
-        <button onclick="searchChar()" style="padding:12px 18px; border-radius:10px; border:none; background:#00f5ff; font-weight:700; cursor:pointer;">Search</button>
-      </div>
-      <div class="grid" id="charGrid"></div>
-      <button class="load-btn" onclick="loadMoreChars()">⬇️ Aur Characters Load Karein</button>
-    </div>
-
-    <!-- TAB 3: VIBE QUIZ + INFINITE PHOTO QUIZ -->
-    <div id="tab-quiz" class="hidden">
-      <div class="section-title">🎯 Which Anime Character Are You?</div>
-      <div class="box">
-        <h3 style="color:#00f5ff; margin-bottom:12px;">What's your vibe?</h3>
-        <button class="vibe-btn" onclick="setVibe('Naruto Uzumaki 🍥! Believe it!')">Always hyper & never give up!</button>
-        <button class="vibe-btn" onclick="setVibe('Levi Ackerman ⚔️! Calm & deadly.')">Calm, cool & OP</button>
-        <button class="vibe-btn" onclick="setVibe('Monkey D. Luffy 🍖! King of Pirates!')">Free spirit who loves food</button>
-        <button class="vibe-btn" onclick="setVibe('Satoru Gojo 🤞! Throughout Heaven and Earth...')">Chaotic but the strongest</button>
-        <div id="vibeResult"></div>
-      </div>
-
-      <div class="section-title">🎮 Endless Character Photo Quiz (Score: <span id="qScore">0</span>)</div>
-      <div class="box">
-        <p id="qStatus" style="color:#ccc;">Is character ka naam batao:</p>
-        <img id="qImg" src="" style="width:170px; height:210px; object-fit:cover; border-radius:12px; margin:15px auto; display:block; border:2px solid #00f5ff;">
-        <div id="qOptions" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;"></div>
-      </div>
-    </div>
-
-    <!-- TAB 4: UNLIMITED ANIME QUOTES -->
-    <div id="tab-quotes" class="hidden">
-      <div class="section-title">💬 Infinite Anime Dialogues & Quotes</div>
-      <div class="box">
-        <p class="quote-text" id="quoteText">"Wake up to reality! Nothing ever goes as planned in this accursed world."</p>
-        <p class="quote-author" id="quoteAuthor">— Madara Uchiha (Naruto Shippuden)</p>
-        <button class="vibe-btn" style="background:linear-gradient(90deg,#ff2e97,#9d4edd); margin-top:18px;" onclick="loadNewQuote()">Next Random Quote 🔄</button>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Floating Lofi Music -->
-  <div class="music-bar" onclick="toggleMusic()">
-    <div class="disc paused" id="disc"></div>
-    <span id="musicText" style="font-size:0.82rem; font-weight:700;">Lofi Beats 🎵</span>
-  </div>
-  <audio id="bgMusic" loop src="https://pixabay.com"></audio>
-
-  <script>
-    // 1. TIME-BASED OTAKU LEVEL
-    const hr = new Date().getHours();
-    const lvl = document.getElementById('otakuLevel');
-    lvl.innerText = hr < 5 ? "🦉 3 AM Hardcore Otaku" : hr < 12 ? "☀️ Morning Weeb" : hr < 18 ? "🌸 Day Watcher" : "🔥 Night Binge Mode";
-
-    // 2. LIVE ANIMATED PARTICLE BACKGROUND
-    const canvas = document.getElementById('liveBg');
-    const ctx = canvas.getContext('2d');
+    <!-- TAB 1: HINDI SONGS MATCHED TO ANIME CHARACTERS -->
+    <div id="tab-songs">
+      <div class="section-title">🎵 Hindi Vibe Songs × Anime Characters</div>
+      <div class="song-box">
+        <div class="now-playing">
+          <div style="font-size:0.74rem; color:#00f5ff; font-weight:700;">DIRECT WEBSITE PLAYER (NO YOUTUBE)</div>
+          <div id="currentSongTitle" style="font-size:1.08rem; font-weight:800; margin:4px 0;">1. Khamoshi & Dard (Itachi Uchiha Vibe)</div>
+          <div id="currentSongArtist" style="font-size:0.8rem; color:#ff9ebb;">Character Match: Itachi Uchiha • Dark Sad Lofi</div>
+          <div class="controls">
+                             
