@@ -1,40 +1,203 @@
-<!-- RajGram Live Chat Section (GitHub Pages Compatible) -->
-<div id="live-chat" style="background:#0d0d0d; border:1px solid #222; border-radius:10px; padding:12px; margin:12px;">
-  <h3 style="color:#0095f6; margin-bottom:8px;">🔴 RajGram Live Room</h3>
-  <div id="messages" style="height:220px; overflow-y:auto; background:#000; padding:10px; border-radius:8px; margin-bottom:8px; font-size:14px;"></div>
-  <div style="display:flex; gap:6px;">
-    <input id="username" placeholder="Name" style="width:90px; padding:8px; background:#1a1a1a; border:none; color:#fff; border-radius:6px;" />
-    <input id="msg-input" placeholder="Type live message..." style="flex:1; padding:8px; background:#1a1a1a; border:none; color:#fff; border-radius:6px;" />
-    <button onclick="sendMsg()" style="background:#0095f6; color:#fff; border:none; padding:8px 14px; border-radius:6px; font-weight:bold;">Send</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RajGram</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #000; color: #fff; max-width: 480px; margin: 0 auto; border-left: 1px solid #1f1f1f; border-right: 1px solid #1f1f1f; min-height: 100vh; padding-bottom: 65px; }
+
+    /* Top Header */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #1f1f1f; position: sticky; top: 0; background: #000; z-index: 10; }
+    .brand { font-size: 24px; font-weight: 800; font-style: italic; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-icons { font-size: 20px; display: flex; gap: 16px; cursor: pointer; }
+
+    /* Stories */
+    .stories { display: flex; gap: 14px; padding: 12px 14px; overflow-x: auto; border-bottom: 1px solid #1a1a1a; }
+    .stories::-webkit-scrollbar { display: none; }
+    .story { text-align: center; font-size: 11px; color: #d1d5db; flex-shrink: 0; }
+    .ring { width: 62px; height: 62px; border-radius: 50%; padding: 2.5px; background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); margin-bottom: 5px; }
+    .ring img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #000; object-fit: cover; }
+
+    /* Create Post Box */
+    .upload-box { padding: 10px 14px; background: #0d0d0d; border-bottom: 1px solid #1f1f1f; display: flex; gap: 8px; align-items: center; }
+    .upload-box input[type="text"] { flex: 1; min-width: 0; padding: 9px 12px; background: #1a1a1a; border: 1px solid #2a2a2a; color: #fff; border-radius: 8px; font-size: 14px; }
+    .upload-box label { background: #1f2937; padding: 8px 10px; border-radius: 8px; font-size: 14px; cursor: pointer; flex-shrink: 0; }
+    .upload-box button { background: #0095f6; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+
+    /* Feed Post */
+    .post { border-bottom: 1px solid #1a1a1a; padding-bottom: 12px; }
+    .post-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
+    .user-info { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+    .user-info img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+    .post-img { width: 100%; max-height: 400px; object-fit: cover; background: #111; display: block; }
+    .actions { padding: 10px 14px 6px; font-size: 22px; display: flex; gap: 16px; cursor: pointer; }
+    .likes-count { padding: 0 14px 4px; font-size: 13px; font-weight: 600; }
+    .caption { padding: 0 14px 6px; font-size: 14px; }
+
+    /* Live Chat View (Mobile Responsive Fixed) */
+    #chat-view { display: none; padding: 14px; }
+    .chat-box { background: #0d0d0d; border: 1px solid #222; border-radius: 10px; padding: 12px; }
+    #messages { height: 320px; overflow-y: auto; background: #000; padding: 10px; border-radius: 8px; margin: 10px 0; font-size: 14px; border: 1px solid #1a1a1a; }
+    .chat-inputs { display: flex; gap: 6px; width: 100%; }
+    .chat-inputs input#username { width: 75px; flex-shrink: 0; padding: 9px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 6px; font-size: 13px; }
+    .chat-inputs input#msg-input { flex: 1; min-width: 0; padding: 9px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 6px; font-size: 13px; }
+    .chat-inputs button { background: #0095f6; color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; flex-shrink: 0; cursor: pointer; }
+
+    /* Profile View */
+    #profile-view { display: none; padding: 24px 16px; text-align: center; }
+    .profile-pic { width: 84px; height: 84px; border-radius: 50%; border: 2px solid #dc2743; margin-bottom: 10px; }
+
+    /* Bottom Navigation */
+    nav { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: #000; border-top: 1px solid #1f1f1f; display: flex; justify-content: space-around; padding: 12px 0; font-size: 22px; z-index: 20; }
+    nav span { cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">RajGram</div>
+    <div class="nav-icons">
+      <span onclick="switchTab('chat')">💬</span>
+    </div>
+  </header>
+
+  <!-- 1. Home Feed View -->
+  <div id="home-view">
+    <div class="stories">
+      <div class="story"><div class="ring"><img src="https://picsum.photos"></div>Your Story</div>
+      <div class="story"><div class="ring"><img src="https://picsum.photos"></div>raj_prime</div>
+      <div class="story"><div class="ring"><img src="https://picsum.photos"></div>anime_zone</div>
+      <div class="story"><div class="ring"><img src="https://picsum.photos"></div>tech_hub</div>
+    </div>
+
+    <div class="upload-box">
+      <input type="text" id="cap-input" placeholder="Post something on RajGram..." />
+      <label>📷 <input type="file" id="img-input" accept="image/*" hidden /></label>
+      <button onclick="addPost()">Share</button>
+    </div>
+
+    <div id="feed">
+      <div class="post">
+        <div class="post-header">
+          <div class="user-info"><img src="https://picsum.photos"> raj_official</div>
+          <span>•••</span>
+        </div>
+        <img class="post-img" src="https://picsum.photos" />
+        <div class="actions">
+          <span onclick="this.textContent = this.textContent === '🤍' ? '❤️' : '🤍'">🤍</span>
+          <span onclick="switchTab('chat')">💬</span>
+        </div>
+        <div class="caption"><b>raj_official</b> Welcome to RajGram! Tap 💬 below to join Live Chat 🔥</div>
+      </div>
+    </div>
   </div>
-</div>
 
-<!-- Firebase SDK (Works directly on GitHub Pages) -->
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getDatabase, ref, push, onChildAdded } from "https://gstatic.com";
+  <!-- 2. Real-Time Live Chat View -->
+  <div id="chat-view">
+    <div class="chat-box">
+      <h3 style="color:#0095f6;">🔴 RajGram Live Room</h3>
+      <p style="font-size:12px; color:#9ca3af; margin-top:2px;">Real-time chat with everyone online</p>
+      <div id="messages"></div>
+      <div class="chat-inputs">
+        <input id="username" placeholder="Name" />
+        <input id="msg-input" placeholder="Message..." onkeypress="if(event.key==='Enter') sendMsg()" />
+        <button onclick="sendMsg()">Send</button>
+      </div>
+    </div>
+  </div>
 
-  // Yahan apna Firebase Config paste karein:
-  const firebaseConfig = {
-    databaseURL: "YOUR_FIREBASE_DATABASE_URL"
-  };
+  <!-- 3. Profile View -->
+  <div id="profile-view">
+    <img class="profile-pic" src="https://picsum.photos" />
+    <h3>@raj_official</h3>
+    <p style="color:#9ca3af; font-size:13px; margin-top:6px;">Creator of RajGram 🚀</p>
+  </div>
 
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
-  const chatRef = ref(db, "rajgram_live_chat");
+  <!-- Bottom Navigation Bar -->
+  <nav>
+    <span onclick="switchTab('home')">🏠</span>
+    <span onclick="switchTab('chat')">💬</span>
+    <span onclick="switchTab('profile')">👤</span>
+  </nav>
 
-  window.sendMsg = function() {
-    const user = document.getElementById("username").value.trim() || "Guest";
-    const text = document.getElementById("msg-input").value.trim();
-    if (!text) return;
-    push(chatRef, { user, text });
-    document.getElementById("msg-input").value = "";
-  };
+  <!-- Firebase Live Chat Script -->
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getDatabase, ref, push, onChildAdded } from "https://gstatic.com";
 
-  onChildAdded(chatRef, (snapshot) => {
-    const data = snapshot.val();
-    const box = document.getElementById("messages");
-    box.insertAdjacentHTML("beforeend", `<div style="margin-bottom:6px;"><b style="color:#38bdf8;">${data.user}:</b> ${data.text}</div>`);
-    box.scrollTop = box.scrollHeight;
-  });
-</script>
+    // Yahan apna Firebase Database URL dalein:
+    const firebaseConfig = {
+      databaseURL: "YOUR_FIREBASE_DATABASE_URL"
+    };
+
+    let db = null, chatRef = null;
+    try {
+      if (firebaseConfig.databaseURL.startsWith("https://")) {
+        const app = initializeApp(firebaseConfig);
+        db = getDatabase(app);
+        chatRef = ref(db, "rajgram_live_chat");
+
+        onChildAdded(chatRef, (snapshot) => {
+          const data = snapshot.val();
+          appendMessage(data.user, data.text);
+        });
+      }
+    } catch (e) {
+      console.log("Firebase URL not added yet.");
+    }
+
+    function appendMessage(user, text) {
+      const box = document.getElementById("messages");
+      box.insertAdjacentHTML("beforeend", `<div style="margin-bottom:8px;"><b style="color:#38bdf8;">${user}:</b> ${text}</div>`);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    window.sendMsg = function() {
+      const user = document.getElementById("username").value.trim() || "Guest";
+      const input = document.getElementById("msg-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      if (chatRef) {
+        push(chatRef, { user, text });
+      } else {
+        appendMessage(user + " (Local Preview)", text);
+      }
+      input.value = "";
+    };
+  </script>
+
+  <script>
+    function switchTab(tab) {
+      document.getElementById('home-view').style.display = tab === 'home' ? 'block' : 'none';
+      document.getElementById('chat-view').style.display = tab === 'chat' ? 'block' : 'none';
+      document.getElementById('profile-view').style.display = tab === 'profile' ? 'block' : 'none';
+    }
+
+    function addPost() {
+      const cap = document.getElementById('cap-input').value.trim() || "New post on RajGram!";
+      const file = document.getElementById('img-input').files[0];
+      const imgUrl = file ? URL.createObjectURL(file) : `https://picsum.photos{Date.now()}`;
+
+      const postHTML = `
+        <div class="post">
+          <div class="post-header">
+            <div class="user-info"><img src="https://picsum.photos"> raj_official</div>
+            <span>•••</span>
+          </div>
+          <img class="post-img" src="${imgUrl}" />
+          <div class="actions">
+            <span onclick="this.textContent = this.textContent === '🤍' ? '❤️' : '🤍'">🤍</span>
+            <span onclick="switchTab('chat')">💬</span>
+          </div>
+          <div class="caption"><b>raj_official</b> ${cap}</div>
+        </div>`;
+      document.getElementById('feed').insertAdjacentHTML('afterbegin', postHTML);
+      document.getElementById('cap-input').value = '';
+    }
+  </script>
+</body>
+                           </html>
+          
