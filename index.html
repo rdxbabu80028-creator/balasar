@@ -51,14 +51,14 @@
     }
 
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px;
     }
     .card {
       background: rgba(25, 21, 48, 0.95); border: 1px solid #2f2859;
       border-radius: 14px; overflow: hidden; transition: 0.3s;
     }
     .card:hover { transform: translateY(-4px); border-color: #00f5ff; }
-    .card img { width: 100%; height: 215px; object-fit: cover; display: block; background: #16132b; }
+    .card img { width: 100%; height: 220px; object-fit: cover; display: block; background: #16132b; }
     .card-info { padding: 10px; }
     .card-title { font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-sub { font-size: 0.76rem; color: #00f5ff; margin-top: 3px; }
@@ -135,13 +135,13 @@
     <div id="tab-wallpapers">
       <div class="section-title">🖼️ Endless HD Wallpapers & Live GIFs</div>
       <div class="cat-bar">
-        <button class="cat-btn active" onclick="switchWallType('waifu', this)">HD Art</button>
-        <button class="cat-btn" onclick="switchWallType('neko', this)">Neko Art</button>
-        <button class="cat-btn" onclick="switchWallType('kick', this)">Action GIFs</button>
-        <button class="cat-btn" onclick="switchWallType('dance', this)">Live Dance GIFs</button>
+        <button class="cat-btn active" onclick="switchWallType('waifu', this)">HD Waifu Art</button>
+        <button class="cat-btn" onclick="switchWallType('maid', this)">Anime Girls</button>
+        <button class="cat-btn" onclick="switchWallType('raiden-shogun', this)">Raiden / Genshin</button>
+        <button class="cat-btn" onclick="switchWallType('gif', this)">Live Action GIFs</button>
       </div>
       <div class="grid" id="wallGrid"></div>
-      <div class="loader" id="wallLoader">Loading HD Photos...</div>
+      <div class="loader" id="wallLoader">⬇️ Niche scroll karein, aur photos apne aap aayengi...</div>
       <button class="load-btn" onclick="loadWallpapers()">⬇️ Aur Photos Load Karein</button>
     </div>
 
@@ -204,5 +204,3 @@
     // 2. LIVE ANIMATED PARTICLE BACKGROUND
     const canvas = document.getElementById('liveBg');
     const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-      
