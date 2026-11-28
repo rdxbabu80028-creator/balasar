@@ -7,33 +7,30 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
     body {
-      background: #0d0b1a; color: #fff; overflow-x: hidden; padding-bottom: 80px;
+      background: #0d0b1a; color: #fff; overflow-x: hidden; padding-bottom: 85px;
     }
 
-    /* Live Animated Background Canvas */
     #liveBg {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       z-index: -1; pointer-events: none;
     }
 
-    /* Header */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(13, 11, 26, 0.92); backdrop-filter: blur(12px);
+      background: rgba(13, 11, 26, 0.95); backdrop-filter: blur(12px);
       padding: 15px 20px; border-bottom: 1px solid #28234a;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .brand { font-size: 1.4rem; font-weight: 800; color: #ff2e97; letter-spacing: 0.5px; }
+    .brand { font-size: 1.4rem; font-weight: 800; color: #ff2e97; }
     .brand span { color: #00f5ff; font-size: 1.1rem; }
     .badge-time {
       background: #1a1633; border: 1px solid #ff2e97; padding: 5px 12px;
       border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: #00f5ff;
     }
 
-    /* Navigation Tabs */
     nav {
       display: flex; gap: 10px; padding: 12px 20px; overflow-x: auto;
-      background: rgba(20, 17, 40, 0.8); border-bottom: 1px solid #241f42;
+      background: rgba(20, 17, 40, 0.9); border-bottom: 1px solid #241f42;
     }
     nav button {
       background: #1c1836; color: #d0cce8; border: 1px solid #322b5e;
@@ -44,60 +41,63 @@
       background: linear-gradient(90deg, #ff2e97, #9d4edd); color: #fff; border-color: transparent;
     }
 
-    /* Container & Section Titles */
     .container { max-width: 1000px; margin: auto; padding: 20px; }
     .section-title {
-      text-align: center; font-size: 1.4rem; font-weight: 800; margin: 10px 0 20px;
-      color: #fff; position: relative;
+      text-align: center; font-size: 1.35rem; font-weight: 800; margin: 10px 0 20px; color: #fff;
     }
     .section-title::after {
       content: ''; display: block; width: 60px; height: 3px;
       background: linear-gradient(90deg, #ff2e97, #00f5ff); margin: 8px auto 0; border-radius: 3px;
     }
 
-    /* Cards & Infinite Grid */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 15px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px;
     }
     .card {
-      background: rgba(25, 21, 48, 0.9); border: 1px solid #2f2859;
-      border-radius: 14px; overflow: hidden; transition: 0.3s; position: relative;
+      background: rgba(25, 21, 48, 0.95); border: 1px solid #2f2859;
+      border-radius: 14px; overflow: hidden; transition: 0.3s;
     }
-    .card:hover { transform: translateY(-5px); border-color: #00f5ff; box-shadow: 0 5px 20px rgba(0,245,255,0.2); }
-    .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .card:hover { transform: translateY(-4px); border-color: #00f5ff; }
+    .card img { width: 100%; height: 215px; object-fit: cover; display: block; background: #16132b; }
     .card-info { padding: 10px; }
-    .card-title { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-sub { font-size: 0.78rem; color: #00f5ff; margin-top: 3px; }
+    .card-title { font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-sub { font-size: 0.76rem; color: #00f5ff; margin-top: 3px; }
     .dl-btn {
-      display: block; width: 100%; margin-top: 8px; padding: 6px; text-align: center;
+      display: block; width: 100%; margin-top: 8px; padding: 7px; text-align: center;
       background: #ff2e97; color: #fff; text-decoration: none; border-radius: 8px;
       font-size: 0.78rem; font-weight: 700; border: none; cursor: pointer;
     }
 
-    /* Vibe & Quiz Box (Aapke purane design jaisa) */
     .box {
-      background: rgba(24, 20, 46, 0.92); border: 1px solid #352d66;
+      background: rgba(24, 20, 46, 0.95); border: 1px solid #352d66;
       border-radius: 16px; padding: 22px; max-width: 550px; margin: 0 auto 25px; text-align: center;
     }
     .vibe-btn {
-      display: block; width: 100%; padding: 13px; margin: 10px 0;
+      display: block; width: 100%; padding: 12px; margin: 8px 0;
       background: #211c3d; border: 1px solid #3c336e; color: #fff;
-      border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+      border-radius: 10px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
     }
     .vibe-btn:hover { background: #322a5c; border-color: #00f5ff; }
-    #vibeResult { margin-top: 15px; font-size: 1.15rem; font-weight: 800; color: #ff2e97; }
+    #vibeResult { margin-top: 15px; font-size: 1.1rem; font-weight: 800; color: #ff2e97; }
 
-    /* Infinite Quotes Box */
-    .quote-text { font-size: 1.1rem; font-style: italic; color: #e2def7; line-height: 1.5; margin-bottom: 12px; }
-    .quote-author { color: #00f5ff; font-weight: 700; font-size: 0.95rem; }
-
-    /* Loading Spinner */
-    .loader {
-      text-align: center; padding: 20px; font-weight: 700; color: #00f5ff; font-size: 0.95rem;
+    .cat-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+    .cat-btn {
+      padding: 8px 14px; background: #211c3d; border: 1px solid #3c336e;
+      color: #fff; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
     }
+    .cat-btn.active { background: #00f5ff; color: #000; border-color: #00f5ff; }
+
+    .load-btn {
+      display: block; width: 100%; max-width: 280px; margin: 22px auto 0;
+      padding: 12px; background: linear-gradient(90deg, #ff2e97, #9d4edd);
+      border: none; border-radius: 25px; color: #fff; font-weight: 700; cursor: pointer;
+    }
+
+    .quote-text { font-size: 1.05rem; font-style: italic; color: #e2def7; line-height: 1.5; margin-bottom: 12px; }
+    .quote-author { color: #00f5ff; font-weight: 700; font-size: 0.92rem; }
+    .loader { text-align: center; padding: 15px; font-weight: 700; color: #00f5ff; font-size: 0.9rem; }
     .hidden { display: none; }
 
-    /* Floating Lofi Music Player */
     .music-bar {
       position: fixed; bottom: 15px; right: 15px; z-index: 200;
       background: #1a1536; border: 1px solid #ff2e97; border-radius: 40px;
@@ -115,12 +115,11 @@
 </head>
 <body>
 
-  <!-- Live Animated Background -->
   <canvas id="liveBg"></canvas>
 
   <header>
     <div class="brand">Otaku Haven <span>オタク</span></div>
-    <div class="badge-time" id="otakuLevel">Loading Vibe...</div>
+    <div class="badge-time" id="otakuLevel">☀️ Morning Weeb</div>
   </header>
 
   <nav>
@@ -132,17 +131,18 @@
 
   <div class="container">
 
-    <!-- TAB 1: INFINITE WALLPAPERS & LIVE GIFS (Auto-scroll load) -->
+    <!-- TAB 1: INFINITE WALLPAPERS & GIFS -->
     <div id="tab-wallpapers">
       <div class="section-title">🖼️ Endless HD Wallpapers & Live GIFs</div>
-      <div style="text-align:center; margin-bottom:15px;">
-        <button class="vibe-btn" style="display:inline-block; width:auto; padding:8px 16px;" onclick="switchWallType('waifu')">HD Art</button>
-        <button class="vibe-btn" style="display:inline-block; width:auto; padding:8px 16px;" onclick="switchWallType('neko')">Neko Art</button>
-        <button class="vibe-btn" style="display:inline-block; width:auto; padding:8px 16px;" onclick="switchWallType('kick')">Action GIFs</button>
-        <button class="vibe-btn" style="display:inline-block; width:auto; padding:8px 16px;" onclick="switchWallType('dance')">Live Dance GIFs</button>
+      <div class="cat-bar">
+        <button class="cat-btn active" onclick="switchWallType('waifu', this)">HD Art</button>
+        <button class="cat-btn" onclick="switchWallType('neko', this)">Neko Art</button>
+        <button class="cat-btn" onclick="switchWallType('kick', this)">Action GIFs</button>
+        <button class="cat-btn" onclick="switchWallType('dance', this)">Live Dance GIFs</button>
       </div>
       <div class="grid" id="wallGrid"></div>
-      <div class="loader" id="wallLoader">⬇️ Niche scroll karein, aur photos apne aap aayengi...</div>
+      <div class="loader" id="wallLoader">Loading HD Photos...</div>
+      <button class="load-btn" onclick="loadWallpapers()">⬇️ Aur Photos Load Karein</button>
     </div>
 
     <!-- TAB 2: INFINITE ANIME CHARACTERS -->
@@ -153,7 +153,7 @@
         <button onclick="searchChar()" style="padding:12px 18px; border-radius:10px; border:none; background:#00f5ff; font-weight:700; cursor:pointer;">Search</button>
       </div>
       <div class="grid" id="charGrid"></div>
-      <div class="loader" id="charLoader">⬇️ Scroll karte rahein, characters khatam nahi honge...</div>
+      <button class="load-btn" onclick="loadMoreChars()">⬇️ Aur Characters Load Karein</button>
     </div>
 
     <!-- TAB 3: VIBE QUIZ + INFINITE PHOTO QUIZ -->
@@ -196,12 +196,13 @@
   <audio id="bgMusic" loop src="https://pixabay.com"></audio>
 
   <script>
-    // 1. LIVE ANIMATED PARTICLE BACKGROUND (Live Wallpaper Effect)
+    // 1. TIME-BASED OTAKU LEVEL
+    const hr = new Date().getHours();
+    const lvl = document.getElementById('otakuLevel');
+    lvl.innerText = hr < 5 ? "🦉 3 AM Hardcore Otaku" : hr < 12 ? "☀️ Morning Weeb" : hr < 18 ? "🌸 Day Watcher" : "🔥 Night Binge Mode";
+
+    // 2. LIVE ANIMATED PARTICLE BACKGROUND
     const canvas = document.getElementById('liveBg');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    let particles = Array.from({ length: 45 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-         
+      
