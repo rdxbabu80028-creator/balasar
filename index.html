@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Otaku Haven 🌸 | Ultimate Anime Fan Zone</title>
-<!-- Anime & Professional Fonts -->
+<title>Otaku Haven 🌸 | Ultimate Anime Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -23,12 +22,10 @@
     background-color: var(--dark-bg);
     color: var(--text);
     overflow-x: hidden;
-    /* PROFESSIONAL BACKGROUND: Cyberpunk + Anime Grid + Neon Glow */
+    /* Real Anime Cityscape Background */
     background-image: 
       linear-gradient(rgba(5, 5, 16, 0.85), rgba(5, 5, 16, 0.95)),
-      url('https://images.unsplash.com/photo-1618331835717-801e976710b2?q=80&w=2070&auto=format&fit=crop'),
-      radial-gradient(circle at 15% 50%, rgba(157, 78, 221, 0.15) 0%, transparent 50%),
-      radial-gradient(circle at 85% 30%, rgba(255, 46, 151, 0.15) 0%, transparent 50%);
+      url('https://images.unsplash.com/photo-1618331835717-801e976710b2?q=80&w=2070&auto=format&fit=crop');
     background-size: cover;
     background-attachment: fixed;
     background-position: center;
@@ -51,40 +48,38 @@
   nav {
     position: sticky; top: 0; z-index: 100;
     display: flex; justify-content: space-between; align-items: center;
-    padding: 15px 40px; background: rgba(5, 5, 16, 0.8); backdrop-filter: blur(12px);
+    padding: 15px 40px; background: rgba(5, 5, 16, 0.9); backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(157, 78, 221, 0.5);
   }
   .logo { font-size: 24px; font-weight: bold; background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .logo span { font-size: 14px; color: var(--neon-cyan); -webkit-text-fill-color: var(--neon-cyan); }
-  nav ul { display: flex; gap: 20px; list-style: none; }
-  nav a { color: var(--text); text-decoration: none; transition: 0.3s; font-weight: 500; font-size: 15px;}
+  nav ul { display: flex; gap: 15px; list-style: none; flex-wrap: wrap;}
+  nav a { color: var(--text); text-decoration: none; transition: 0.3s; font-weight: 500; font-size: 14px;}
   nav a:hover { color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink); }
-  .toggle-btn { background: rgba(157, 78, 221, 0.2); border: 1px solid var(--neon-purple); color: var(--text); padding: 6px 14px; border-radius: 20px; cursor: pointer; transition: 0.3s; }
-  .toggle-btn:hover { background: var(--neon-purple); }
+  .toggle-btn { background: rgba(157, 78, 221, 0.2); border: 1px solid var(--neon-purple); color: var(--text); padding: 6px 14px; border-radius: 20px; cursor: pointer; }
 
   /* ===== HERO ===== */
   .hero { text-align: center; padding: 100px 20px 60px; position: relative; }
-  .hero h1 { font-size: 56px; margin-bottom: 15px; background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: glow 2s infinite alternate; text-shadow: 0 0 20px rgba(157, 78, 221, 0.3); }
+  .hero h1 { font-size: 56px; margin-bottom: 15px; background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: glow 2s infinite alternate; }
   @keyframes glow { from { filter: drop-shadow(0 0 10px rgba(157, 78, 221, 0.5)); } to { filter: drop-shadow(0 0 30px rgba(255, 46, 151, 0.8)); } }
-  .hero p { font-size: 18px; color: #b0b0d0; margin-bottom: 25px; font-weight: 300; }
-  .hero .jp { display: block; font-size: 16px; color: var(--neon-cyan); margin-top: 8px; font-weight: 600;}
-  .btn { display: inline-block; padding: 14px 35px; background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple)); color: white; border: none; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; transition: 0.3s; box-shadow: 0 0 20px rgba(255,46,151,0.4); }
+  .hero p { font-size: 18px; color: #b0b0d0; margin-bottom: 25px; }
+  .hero .jp { display: block; font-size: 16px; color: var(--neon-cyan); margin-top: 8px; }
+  .btn { display: inline-block; padding: 14px 35px; background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple)); color: white; border: none; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; transition: 0.3s; box-shadow: 0 0 20px rgba(255,46,151,0.4); margin: 5px;}
   .btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 40px rgba(255,46,151,0.8); }
 
-  /* ===== OTAKU LEVEL ===== */
   .otaku-level {
     text-align: center; margin: 20px auto; padding: 10px 25px;
     background: rgba(157, 78, 221, 0.15); border: 1px solid var(--neon-purple);
-    border-radius: 30px; display: inline-block; font-weight: 600; font-size: 14px; backdrop-filter: blur(5px);
+    border-radius: 30px; display: inline-block; font-weight: 600; font-size: 14px;
   }
 
-  section { padding: 60px 40px; max-width: 1200px; margin: auto; }
-  .section-title { font-size: 32px; margin-bottom: 40px; text-align: center; position: relative; text-shadow: 0 0 10px rgba(0, 245, 255, 0.3); }
+  section { padding: 60px 40px; max-width: 1200px; margin: auto; border-bottom: 1px solid rgba(157, 78, 221, 0.1); }
+  .section-title { font-size: 32px; margin-bottom: 40px; text-align: center; position: relative; }
   .section-title::after { content: ''; display: block; width: 100px; height: 3px; background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan)); margin: 15px auto 0; border-radius: 3px; }
 
-  /* ===== CARDS (With Real Images) ===== */
+  /* ===== CARDS ===== */
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
-  .card { background: var(--card-bg); border-radius: 16px; overflow: hidden; border: 1px solid rgba(157, 78, 221, 0.3); transition: 0.4s; cursor: pointer; position: relative; backdrop-filter: blur(10px); }
+  .card { background: var(--card-bg); border-radius: 16px; overflow: hidden; border: 1px solid rgba(157, 78, 221, 0.3); transition: 0.4s; cursor: pointer; backdrop-filter: blur(10px); }
   .card:hover { transform: translateY(-10px) scale(1.02); border-color: var(--neon-pink); box-shadow: 0 15px 40px rgba(255, 46, 151, 0.4); }
   .card-img { height: 220px; background-size: cover; background-position: center; position: relative; }
   .card-img::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, var(--card-bg), transparent); }
@@ -93,13 +88,23 @@
   .card-body .rank { color: var(--neon-cyan); font-size: 14px; font-weight: 600; }
   .card-body p { font-size: 13px; color: #a0a0c0; margin-top: 10px; }
 
-  /* ===== TOP CHARACTERS (Images) ===== */
+  /* ===== CHARACTERS ===== */
   .char-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
   .char-card { background: var(--card-bg); border-radius: 16px; overflow: hidden; text-align: center; padding-bottom: 15px; border: 1px solid rgba(0, 245, 255, 0.2); transition: 0.3s; backdrop-filter: blur(10px); }
   .char-card:hover { transform: translateY(-5px); border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0, 245, 255, 0.3); }
   .char-img { width: 100%; height: 180px; object-fit: cover; border-bottom: 2px solid var(--neon-purple); }
   .char-card h4 { margin-top: 12px; font-size: 16px; }
   .char-card span { font-size: 12px; color: var(--neon-cyan); }
+
+  /* ===== TOP 10 LIST ===== */
+  .top10-list { max-width: 700px; margin: auto; }
+  .top10-item { display: flex; align-items: center; background: var(--card-bg); margin-bottom: 15px; border-radius: 12px; padding: 10px 20px; border-left: 4px solid var(--neon-pink); backdrop-filter: blur(10px); transition: 0.3s; cursor: pointer;}
+  .top10-item:hover { transform: translateX(10px); border-left-color: var(--neon-cyan); background: rgba(30, 30, 60, 0.9); }
+  .top10-num { font-size: 28px; font-weight: 800; color: transparent; -webkit-text-stroke: 1px var(--neon-cyan); margin-right: 20px; width: 40px;}
+  .top10-item:nth-child(1) .top10-num { -webkit-text-stroke: 1px var(--neon-pink); }
+  .top10-img { width: 50px; height: 70px; object-fit: cover; border-radius: 6px; margin-right: 20px; }
+  .top10-info h4 { font-size: 18px; margin-bottom: 5px; }
+  .top10-info p { font-size: 12px; color: #888; }
 
   /* ===== QUIZ & POLL & QUOTES ===== */
   .quiz-box, .poll-container { background: var(--card-bg); padding: 30px; border-radius: 16px; border: 1px solid var(--neon-purple); max-width: 600px; margin: auto; text-align: center; backdrop-filter: blur(10px); }
@@ -112,7 +117,6 @@
   .poll-options { display: flex; gap: 15px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
   .poll-btn { background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--neon-purple); padding: 15px; border-radius: 12px; cursor: pointer; font-size: 15px; transition: 0.3s; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 110px; flex: 1; font-family: 'Poppins';}
   .poll-btn:hover { background: var(--neon-purple); transform: scale(1.05); }
-  .poll-btn.selected { border-color: var(--neon-cyan); background: rgba(0,245,255,0.1); }
   .poll-votes { font-size: 12px; color: var(--neon-cyan); margin-top: 5px; }
   .poll-result-bar { height: 6px; background: #33335a; border-radius: 3px; margin-top: 5px; overflow: hidden; width: 100%; }
   .poll-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan)); transition: width 1s ease-in-out; }
@@ -128,17 +132,14 @@
   .stat .lbl { font-size: 14px; color: #a0a0c0; margin-top: 5px; }
 
   /* ===== MUSIC PLAYER ===== */
-  .music-player { position: fixed; bottom: 25px; right: 25px; z-index: 1000; background: rgba(20, 20, 43, 0.9); border: 1px solid var(--neon-cyan); border-radius: 50px; padding: 12px 25px; display: flex; align-items: center; gap: 15px; box-shadow: 0 0 20px rgba(0,245,255,0.3); backdrop-filter: blur(10px); cursor: pointer; transition: 0.3s; color: var(--text); font-family: 'Poppins'; font-weight: 600;}
+  .music-player { position: fixed; bottom: 25px; right: 25px; z-index: 1000; background: rgba(20, 20, 43, 0.95); border: 1px solid var(--neon-cyan); border-radius: 50px; padding: 12px 25px; display: flex; align-items: center; gap: 15px; box-shadow: 0 0 20px rgba(0,245,255,0.3); backdrop-filter: blur(10px); cursor: pointer; transition: 0.3s; color: var(--text); font-family: 'Poppins'; font-weight: 600;}
   .music-player:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(0,245,255,0.6); }
   .music-disc { font-size: 24px; animation: spin 3s linear infinite; }
   .music-disc.paused { animation-play-state: paused; }
   @keyframes spin { 100% { transform: rotate(360deg); } }
 
-  /* ===== EASTER EGG ===== */
-  #easterEgg { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 9998; font-size: 50px; color: var(--neon-pink); text-align: center; flex-direction: column; gap: 20px; font-family: 'Mochiy Pop One', sans-serif; }
-
   /* ===== FOOTER ===== */
-  footer { text-align: center; padding: 50px 20px; border-top: 1px solid rgba(157, 78, 221, 0.3); color: #8888aa; font-size: 14px; background: rgba(5, 5, 16, 0.8); }
+  footer { text-align: center; padding: 50px 20px; color: #8888aa; font-size: 14px; background: rgba(5, 5, 16, 0.9); }
   footer .heart { color: var(--neon-pink); }
 
   /* ===== LIGHT MODE ===== */
@@ -147,13 +148,11 @@
   body.light .card-body p, body.light .stat .lbl { color: #666; }
   body.light .music-player { background: rgba(255,255,255,0.9); color: #1a1a3a; }
   body.light .poll-btn { background: #eee; color: #1a1a3a; }
-  body.light .poll-btn:hover { background: var(--neon-pink); color: white; }
-  body.light .quote-box, body.light .quiz-box, body.light .poll-container, body.light .card, body.light .char-card { border-color: #ccc; }
 
   /* ===== MOBILE ===== */
   @media (max-width: 768px) {
     nav { padding: 15px; flex-wrap: wrap; gap: 10px; justify-content: center;}
-    nav ul { gap: 15px; font-size: 13px; justify-content: center; width: 100%; margin-top: 10px; flex-wrap: wrap;}
+    nav ul { gap: 10px; font-size: 12px; justify-content: center; width: 100%; margin-top: 10px;}
     .hero h1 { font-size: 36px; }
     section { padding: 40px 15px; }
     .section-title { font-size: 26px; }
@@ -164,33 +163,24 @@
 </head>
 <body>
 
-<!-- LOADING SCREEN -->
 <div id="loader">
   <div class="loader-chibi">🌸</div>
   <div class="loader-text">Loading... ちょっと待って!</div>
 </div>
 
-<!-- EASTER EGG POPUP -->
-<div id="easterEgg">
-  <div>NANI?! 何?!</div>
-  <div style="font-size:20px; color:#fff; font-family:'Poppins';">You found the secret! 🎉</div>
-</div>
-
-<!-- NAVBAR -->
 <nav>
   <div class="logo">Otaku Haven <span>オタク</span></div>
   <ul>
     <li><a href="#top-anime">Top Anime</a></li>
+    <li><a href="#top10">Top 10</a></li>
     <li><a href="#top-chars">Characters</a></li>
-    <li><a href="#poll">Waifu Poll</a></li>
+    <li><a href="#poll">Poll</a></li>
     <li><a href="#quiz">Quiz</a></li>
     <li><a href="#quotes">Quotes</a></li>
-    <li><a href="#stats">Stats</a></li>
   </ul>
   <button class="toggle-btn" onclick="toggleMode()">🌙 / ☀️</button>
 </nav>
 
-<!-- HERO -->
 <header class="hero">
   <h1>Welcome to Otaku Haven 🌸</h1>
   <p>The Ultimate Professional Anime Fan Zone — Where Otakus Unite!</p>
@@ -199,17 +189,18 @@
   <div class="otaku-level" id="otakuLevel">Otaku Level: Checking... ⏳</div>
   <br><br>
   <a href="#top-anime" class="btn">Explore Universe →</a>
+  <a href="#poll" class="btn" style="background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));">Vote Waifu 💖</a>
 </header>
 
-<!-- TOP ANIME (With Real Images) -->
+<!-- MOST POPULAR ANIME -->
 <section id="top-anime">
-  <h2 class="section-title">🔥 Most Popular Anime Rankings</h2>
+  <h2 class="section-title">🔥 Most Popular Anime</h2>
   <div class="cards">
     <div class="card">
       <div class="card-img" style="background-image: url('https://cdn.myanimelist.net/images/anime/10/47347.jpg');"></div>
       <div class="card-body">
         <h3>Attack on Titan</h3>
-        <div class="rank">#1 · MAL 4.4M Members</div>
+        <div class="rank">#1 · 4.4M Members</div>
         <p>Action, Drama, Fantasy</p>
       </div>
     </div>
@@ -217,15 +208,15 @@
       <div class="card-img" style="background-image: url('https://cdn.myanimelist.net/images/anime/9/9453.jpg');"></div>
       <div class="card-body">
         <h3>Death Note</h3>
-        <div class="rank">#2 · MAL 4.3M Members</div>
-        <p>Mystery, Psychological, Supernatural</p>
+        <div class="rank">#2 · 4.3M Members</div>
+        <p>Mystery, Psychological</p>
       </div>
     </div>
     <div class="card">
       <div class="card-img" style="background-image: url('https://cdn.myanimelist.net/images/anime/1223/96541.jpg');"></div>
       <div class="card-body">
         <h3>Fullmetal Alchemist</h3>
-        <div class="rank">#3 · MAL 3.7M Members</div>
+        <div class="rank">#3 · 3.7M Members</div>
         <p>Action, Adventure, Drama</p>
       </div>
     </div>
@@ -233,7 +224,7 @@
       <div class="card-img" style="background-image: url('https://cdn.myanimelist.net/images/anime/12/76049.jpg');"></div>
       <div class="card-body">
         <h3>One Punch Man</h3>
-        <div class="rank">#4 · MAL 3.5M Members</div>
+        <div class="rank">#4 · 3.5M Members</div>
         <p>Action, Comedy, Sci-Fi</p>
       </div>
     </div>
@@ -241,14 +232,54 @@
       <div class="card-img" style="background-image: url('https://cdn.myanimelist.net/images/anime/1517/100633.jpg');"></div>
       <div class="card-body">
         <h3>Demon Slayer</h3>
-        <div class="rank">#5 · MAL 3.1M Members</div>
+        <div class="rank">#5 · 3.1M Members</div>
         <p>Action, Supernatural</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://cdn.myanimelist.net/images/anime/6/73245.jpg');"></div>
+      <div class="card-body">
+        <h3>One Piece</h3>
+        <div class="rank">#6 · 2.9M Members</div>
+        <p>Action, Adventure, Comedy</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TOP CHARACTERS (With Real Images) -->
+<!-- TOP 10 LIST (Scroll badhane ke liye) -->
+<section id="top10">
+  <h2 class="section-title">🏆 Top 10 Highest Rated Anime</h2>
+  <div class="top10-list">
+    <div class="top10-item">
+      <div class="top10-num">1</div>
+      <img src="https://cdn.myanimelist.net/images/anime/1223/96541.jpg" class="top10-img">
+      <div class="top10-info"><h4>Fullmetal Alchemist: Brotherhood</h4><p>Score: 9.10</p></div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">2</div>
+      <img src="https://cdn.myanimelist.net/images/anime/5/73199.jpg" class="top10-img">
+      <div class="top10-info"><h4>Steins;Gate</h4><p>Score: 9.08</p></div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">3</div>
+      <img src="https://cdn.myanimelist.net/images/anime/1935/127974.jpg" class="top10-img">
+      <div class="top10-info"><h4>Gintama°</h4><p>Score: 9.05</p></div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">4</div>
+      <img src="https://cdn.myanimelist.net/images/anime/10/47347.jpg" class="top10-img">
+      <div class="top10-info"><h4>Attack on Titan: The Final Season</h4><p>Score: 9.01</p></div>
+    </div>
+    <div class="top10-item">
+      <div class="top10-num">5</div>
+      <img src="https://cdn.myanimelist.net/images/anime/6/73245.jpg" class="top10-img">
+      <div class="top10-info"><h4>One Piece</h4><p>Score: 8.73</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOP CHARACTERS -->
 <section id="top-chars">
   <h2 class="section-title">⚔️ Most Popular Characters</h2>
   <div class="char-grid">
@@ -282,6 +313,16 @@
       <h4>Naruto Uzumaki</h4>
       <span>Naruto</span>
     </div>
+    <div class="char-card">
+      <img src="https://cdn.myanimelist.net/images/characters/7/299404.jpg" alt="Zoro" class="char-img">
+      <h4>Roronoa Zoro</h4>
+      <span>One Piece</span>
+    </div>
+    <div class="char-card">
+      <img src="https://cdn.myanimelist.net/images/characters/12/299766.jpg" alt="Tanjiro" class="char-img">
+      <h4>Tanjiro Kamado</h4>
+      <span>Demon Slayer</span>
+    </div>
   </div>
 </section>
 
@@ -291,9 +332,9 @@
   <div class="poll-container">
     <p>Tumhari favourite Waifu kaun hai? Vote karo!</p>
     <div class="poll-options" id="pollOptions">
-      <button class="poll-btn" onclick="vote('Makima')">🐶 Makima <span class="poll-votes" id="vote-Makima">0 votes</span><div class="poll-result-bar"><div class="poll-fill" id="fill-Makima"></div></div></button>
-      <button class="poll-btn" onclick="vote('Hinata')">🌸 Hinata <span class="poll-votes" id="vote-Hinata">0 votes</span><div class="poll-result-bar"><div class="poll-fill" id="fill-Hinata"></div></div></button>
-      <button class="poll-btn" onclick="vote('Zero Two')">🦖 Zero Two <span class="poll-votes" id="vote-ZeroTwo">0 votes</span><div class="poll-result-bar"><div class="poll-fill" id="fill-ZeroTwo"></div></div></button>
+      <button class="poll-btn" onclick="vote('Makima')">🐶 Makima <span class="poll-votes" id="vote-Makima">0%</span><div class="poll-result-bar"><div class="poll-fill" id="fill-Makima"></div></div></button>
+      <button class="poll-btn" onclick="vote('Hinata')">🌸 Hinata <span class="poll-votes" id="vote-Hinata">0%</span><div class="poll-result-bar"><div class="poll-fill" id="fill-Hinata"></div></div></button>
+      <button class="poll-btn" onclick="vote('Zero Two')">🦖 Zero Two <span class="poll-votes" id="vote-ZeroTwo">0%</span><div class="poll-result-bar"><div class="poll-fill" id="fill-ZeroTwo"></div></div></button>
     </div>
   </div>
 </section>
@@ -315,18 +356,18 @@
 
 <!-- QUOTES -->
 <section id="quotes">
-  <h2 class="section-title">💬 Legendary Anime Quotes</h2>
+  <h2 class="section-title">💬 Legendary Quotes</h2>
   <div class="quote-box">
     Those who abandon their friends are worse than scum.
-    <span class="author">— Kakashi Hatake (Naruto)</span>
+    <span class="author">— Kakashi Hatake</span>
   </div>
   <div class="quote-box">
     No matter how deep the night, it always turns to day, eventually.
-    <span class="author">— Brook (One Piece)</span>
+    <span class="author">— Brook</span>
   </div>
   <div class="quote-box">
     People's lives don't end when they die. It ends when they lose faith.
-    <span class="author">— Itachi Uchiha (Naruto)</span>
+    <span class="author">— Itachi Uchiha</span>
   </div>
 </section>
 
@@ -341,20 +382,18 @@
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   Made with <span class="heart">❤️</span> by an Otaku · © 2026 Otaku Haven オタクの楽園
-  <br><br>
-  <span style="font-size:12px; color:#666;">Try the Konami Code for a surprise! 👀 (↑↑↓↓←→←→BA)</span>
 </footer>
 
-<!-- MUSIC PLAYER (LOFI) -->
+<!-- MUSIC PLAYER (Direct MP3 Audio) -->
 <div class="music-player" onclick="toggleMusic()">
-  <div class="music-disc" id="musicDisc">💿</div>
-  <div id="musicText">Play Anime Lofi 🎵</div>
+  <div class="music-disc paused" id="musicDisc">💿</div>
+  <div id="musicText">Play Lofi Music 🎵</div>
 </div>
 <audio id="bgMusic" loop>
-  <source src="https://stream.zeno.fm/0r0xa792kwzuv" type="audio/mpeg">
+  <!-- Direct MP3 Link for Anime Lofi -->
+  <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
 </audio>
 
 <script>
@@ -368,46 +407,21 @@
   });
 
   // DARK/LIGHT MODE
-  function toggleMode() {
-    document.body.classList.toggle('light');
-  }
-
-  // SMOOTH SCROLL
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
-    });
-  });
+  function toggleMode() { document.body.classList.toggle('light'); }
 
   // QUIZ LOGIC
   function quizAnswer(name) {
-    document.getElementById('quizResult').innerHTML = 
-      `You are... <span style="color:var(--neon-cyan)">${name}</span>! 🎉<br><small style="color:#888">Sugoi desu ne!</small>`;
+    document.getElementById('quizResult').innerHTML = `You are... <span style="color:var(--neon-cyan)">${name}</span>! 🎉`;
   }
-
-  // KONAMI CODE EASTER EGG
-  let keys = [];
-  const code = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-  document.addEventListener('keydown', (e) => {
-    keys.push(e.key);
-    keys = keys.slice(-10);
-    if (keys.join(',') === code.join(',')) {
-      const egg = document.getElementById('easterEgg');
-      egg.style.display = 'flex';
-      setTimeout(() => egg.style.display = 'none', 3000);
-    }
-  });
 
   // WAIFU POLL LOGIC
   let pollData = { Makima: 45, Hinata: 60, ZeroTwo: 89 };
-
   function updatePollUI() {
     let total = pollData.Makima + pollData.Hinata + pollData.ZeroTwo;
     for (let char in pollData) {
       let percent = Math.round((pollData[char] / total) * 100);
       let id = char === 'Zero Two' ? 'ZeroTwo' : char;
-      document.getElementById(`vote-${id}`).innerText = `${percent}% (${pollData[char]} votes)`;
+      document.getElementById(`vote-${id}`).innerText = `${percent}%`;
       document.getElementById(`fill-${id}`).style.width = `${percent}%`;
     }
   }
@@ -417,15 +431,13 @@
     let id = character === 'Zero Two' ? 'ZeroTwo' : character;
     pollData[character]++;
     pollData.Makima += Math.floor(Math.random() * 2);
-    pollData.Hinata += Math.floor(Math.random() * 2);
     updatePollUI();
-    
     let btn = event.target.closest('.poll-btn');
-    btn.classList.add('selected');
-    setTimeout(() => btn.classList.remove('selected'), 500);
+    btn.style.borderColor = "var(--neon-cyan)";
+    setTimeout(() => btn.style.borderColor = "var(--neon-purple)", 500);
   }
 
-  // MUSIC PLAYER LOGIC
+  // MUSIC PLAYER LOGIC (HTML5 Audio)
   const audio = document.getElementById('bgMusic');
   const disc = document.getElementById('musicDisc');
   const musicText = document.getElementById('musicText');
@@ -435,11 +447,12 @@
     if (isPlaying) {
       audio.pause();
       disc.classList.add('paused');
-      musicText.innerText = "Play Anime Lofi 🎵";
+      musicText.innerText = "Play Lofi Music 🎵";
     } else {
-      audio.play().catch(() => alert("Browser ne autoplay block kiya. Ek baar screen pe click karke try karo!"));
-      disc.classList.remove('paused');
-      musicText.innerText = "Pause Music ⏸️";
+      audio.play().then(() => {
+        disc.classList.remove('paused');
+        musicText.innerText = "Pause Music ⏸️";
+      }).catch(() => alert("Browser ne autoplay block kiya. Ek baar page pe click karke try karo!"));
     }
     isPlaying = !isPlaying;
   }
@@ -448,19 +461,17 @@
   const hour = new Date().getHours();
   const levelText = document.getElementById('otakuLevel');
   if (hour >= 0 && hour < 5) {
-    levelText.innerText = "Level: Hardcore Otaku (3 AM watching anime!) 🦉";
+    levelText.innerText = "Level: Hardcore Otaku 🦉 (3 AM Anime!)";
     levelText.style.color = "#ff2e97";
-    levelText.style.borderColor = "#ff2e97";
   } else if (hour >= 5 && hour < 12) {
     levelText.innerText = "Level: Morning Otaku ☀️ (Chai + Anime)";
     levelText.style.color = "#00f5ff";
   } else if (hour >= 12 && hour < 18) {
-    levelText.innerText = "Level: Casual Weeb 🌸 (Taking a break)";
+    levelText.innerText = "Level: Casual Weeb 🌸";
     levelText.style.color = "#9d4edd";
   } else {
-    levelText.innerText = "Level: Prime Time Otaku 🔥 (New Episode Time!)";
+    levelText.innerText = "Level: Prime Time Otaku 🔥 (New Ep!)";
     levelText.style.color = "#ff2e97";
-    levelText.style.borderColor = "#ff2e97";
   }
 </script>
 </body>
