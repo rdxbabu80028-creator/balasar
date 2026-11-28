@@ -1,156 +1,480 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anime Point - Radhe Radhe</title>
-<meta name="google-site-verification" content="PASTE-YAHA"><style>"0RLVvnQBJqDcB-uMZduXbADA4mSydgpMYmNf5B33fFs" />
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#0f0f1a;color:white}
-header{text-align:center;padding:18px 10px 10px;background:#111}
-.logo{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#ff00cc,#ffcc00,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sublogo{font-size:20px;font-weight:bold;margin-top:6px;color:#ffcc00}
-.topbar{text-align:center;font-size:14px;color:#aaa;padding-bottom:10px}
-.main{display:flex}
-.sidebar{width:230px;min-height:100vh;background:#1a1a2e;padding:15px;position:sticky;top:0}
-.sidebar h3{margin-bottom:12px;color:#ffcc00}
-.cat{padding:12px;border-radius:10px;margin-bottom:8px;cursor:pointer;background:#26264a}
-.cat:hover{background:#ff00cc}
-.cat.active{background:#ff00cc}
-.telegram{margin-top:20px;background:#0088cc;padding:12px;border-radius:12px;text-align:center}
-.telegram a{color:white;text-decoration:none;font-weight:bold}
-.content{flex:1;padding:20px}
-.section{display:none}
-.section.active{display:block}
-.card{background:#1e1e35;padding:15px;border-radius:15px;margin-bottom:15px}
-button{background:#ff00cc;color:white;border:0;padding:10px 18px;border-radius:20px;cursor:pointer;margin:5px}
-input{width:100%;padding:10px;border-radius:10px;border:0;margin-top:10px}
-.song{margin-bottom:20px}
-.song iframe{width:100%;height:200px;border-radius:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.gamebox{background:#2a2a4a;padding:20px;border-radius:15px;text-align:center;cursor:pointer}
-.profile{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-.profile img{width:50px;height:50px;border-radius:50%;object-fit:cover}
-.radha-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.radha-grid img{width:100%;height:180px;object-fit:cover;border-radius:12px}
-@media(max-width:700px){.sidebar{width:160px}.grid{grid-template-columns:1fr}}
+<title>Otaku Haven 🌸 | Anime Fan Zone</title>
+<meta name="google-site-verification" content="0RLVvnQBJqDcB-uMZduXbADA4mSydgpMYmNf5B33fFs" />
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --neon-pink: #ff2e97;
+    --neon-purple: #9d4edd;
+    --neon-cyan: #00f5ff;
+    --dark-bg: #0a0a1a;
+    --card-bg: #14142b;
+    --text: #e0e0ff;
+  }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--dark-bg);
+    color: var(--text);
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(157,78,221,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(255,46,151,0.15) 0%, transparent 40%);
+  }
+
+  /* ===== LOADING SCREEN ===== */
+  #loader {
+    position: fixed;
+    inset: 0;
+    background: var(--dark-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.8s;
+  }
+  .loader-chibi {
+    font-size: 80px;
+    animation: bounce 0.6s infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-30px); }
+  }
+  .loader-text {
+    margin-top: 20px;
+    font-size: 18px;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 50% { opacity: 0.3; } }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(10,10,26,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--neon-purple);
+  }
+  .logo {
+    font-size: 24px;
+    font-weight: bold;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .logo span { font-size: 14px; color: var(--neon-cyan); -webkit-text-fill-color: var(--neon-cyan); }
+  nav ul { display: flex; gap: 25px; list-style: none; }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 500;
+  }
+  nav a:hover { color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink); }
+
+  .toggle-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--neon-purple);
+    color: var(--text);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 90px 20px 60px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: 52px;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 2s infinite alternate;
+  }
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 5px var(--neon-purple)); }
+    to { filter: drop-shadow(0 0 20px var(--neon-pink)); }
+  }
+  .hero p { font-size: 18px; color: #a0a0c0; margin-bottom: 25px; }
+  .hero .jp { display: block; font-size: 16px; color: var(--neon-cyan); margin-top: 8px; }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,46,151,0.5);
+  }
+  .btn:hover { transform: scale(1.08); box-shadow: 0 0 30px rgba(255,46,151,0.9); }
+
+  /* ===== SECTION ===== */
+  section { padding: 60px 40px; max-width: 1200px; margin: auto; }
+  .section-title {
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+    margin: 10px auto 0;
+    border-radius: 3px;
+  }
+
+  /* ===== ANIME CARDS ===== */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(157,78,221,0.4);
+    transition: 0.3s;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    border-color: var(--neon-pink);
+    box-shadow: 0 10px 30px rgba(255,46,151,0.3);
+  }
+  .card-img {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    background: linear-gradient(135deg, #2a1a4a, #1a1a3a);
+  }
+  .card-body { padding: 15px; }
+  .card-body h3 { font-size: 18px; margin-bottom: 6px; }
+  .card-body .rank { color: var(--neon-cyan); font-size: 13px; }
+  .card-body p { font-size: 13px; color: #8888aa; margin-top: 8px; }
+
+  /* ===== QUOTES ===== */
+  .quote-box {
+    background: var(--card-bg);
+    border-left: 4px solid var(--neon-pink);
+    padding: 25px 30px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    font-style: italic;
+    position: relative;
+  }
+  .quote-box::before {
+    content: '"';
+    font-size: 60px;
+    color: var(--neon-purple);
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    opacity: 0.4;
+  }
+  .quote-box .author {
+    display: block;
+    text-align: right;
+    color: var(--neon-cyan);
+    font-style: normal;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-box {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid var(--neon-purple);
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+  }
+  .quiz-box h3 { margin-bottom: 20px; color: var(--neon-cyan); }
+  .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+  .quiz-options button {
+    padding: 12px;
+    background: #1e1e3a;
+    color: var(--text);
+    border: 1px solid #33335a;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+  }
+  .quiz-options button:hover {
+    background: var(--neon-purple);
+    border-color: var(--neon-pink);
+  }
+  #quizResult {
+    margin-top: 20px;
+    font-size: 20px;
+    color: var(--neon-pink);
+    font-weight: bold;
+  }
+
+  /* ===== STATUS BAR ===== */
+  .status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  .status .stat {
+    background: var(--card-bg);
+    padding: 20px 35px;
+    border-radius: 14px;
+    border: 1px solid rgba(0,245,255,0.3);
+    text-align: center;
+  }
+  .stat .num {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--neon-cyan);
+  }
+  .stat .lbl { font-size: 13px; color: #8888aa; margin-top: 4px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid #22224a;
+    color: #6666aa;
+    font-size: 14px;
+  }
+  footer .heart { color: var(--neon-pink); }
+
+  /* ===== LIGHT MODE ===== */
+  body.light {
+    --dark-bg: #f5f0ff;
+    --card-bg: #ffffff;
+    --text: #1a1a3a;
+    background-image: none;
+  }
+  body.light nav { background: rgba(255,255,255,0.9); }
+  body.light .card-body p, body.light .stat .lbl { color: #666; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 12px 15px; flex-wrap: wrap; gap: 10px; }
+    nav ul { gap: 12px; font-size: 13px; }
+    .hero h1 { font-size: 32px; }
+    section { padding: 40px 15px; }
+    .section-title { font-size: 24px; }
+  }
+
+  /* ===== CONFETTI EASTER EGG ===== */
+  #easterEgg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+    font-size: 60px;
+    color: var(--neon-pink);
+    text-align: center;
+    flex-direction: column;
+    gap: 20px;
+  }
 </style>
 </head>
 <body>
 
-<header>
-<div class="logo">⚡ ANIME POINT ⚡</div>
-<div class="sublogo">🦚 Radhe Radhe 🦚</div>
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-chibi">🌸</div>
+  <div class="loader-text">Loading... ちょっと待って!</div>
+</div>
+
+<!-- EASTER EGG POPUP -->
+<div id="easterEgg">
+  <div>NANI?! 何?!</div>
+  <div style="font-size:20px; color:#fff;">You found the secret! 🎉</div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">Otaku Haven <span>オタク</span></div>
+  <ul>
+    <li><a href="#top-anime">Top Anime</a></li>
+    <li><a href="#quotes">Quotes</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#stats">Stats</a></li>
+  </ul>
+  <button class="toggle-btn" onclick="toggleMode()">🌙 / ☀️</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <h1>Welcome to Otaku Haven 🌸</h1>
+  <p>Your ultimate anime fan zone — where otakus unite!</p>
+  <span class="jp">ようこそ、アニメファンの楽園へ ✨</span>
+  <br><br>
+  <a href="#top-anime" class="btn">Explore Anime →</a>
 </header>
-<div class="topbar">Welcome - Side se Category chuno</div>
 
-<div class="main">
-<!-- SIDEBAR - CATEGORY -->
-<div class="sidebar">
-<h3>☰ Category</h3>
-<div class="cat active" onclick="show('home',this)">🏠 Home</div>
-<div class="cat" onclick="show('games',this)">🎮 Games</div>
-<div class="cat" onclick="show('songs',this)">🎵 Hindi Gaane - 20</div>
-<div class="cat" onclick="show('sneha',this)">💖 Sneha - Bestie</div>
-<div class="cat" onclick="show('radha',this)">🦚 Radha Rani Photos</div>
-<div class="cat" onclick="show('rajgram',this)">📸 Rajgram</div>
+<!-- TOP ANIME -->
+<section id="top-anime">
+  <h2 class="section-title">🔥 Top Anime Rankings</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-img">⚔️</div>
+      <div class="card-body">
+        <h3>Fullmetal Alchemist</h3>
+        <div class="rank">#1 · MAL 9.1</div>
+        <p>Brotherhood · 64 Episodes</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img">⏰</div>
+      <div class="card-body">
+        <h3>Steins;Gate</h3>
+        <div class="rank">#2 · MAL 9.0</div>
+        <p>Time Travel · 24 Episodes</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img">🗡️</div>
+      <div class="card-body">
+        <h3>Attack on Titan</h3>
+        <div class="rank">#3 · MAL 9.0</div>
+        <p>Dark Fantasy · 87 Episodes</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img">🍥</div>
+      <div class="card-body">
+        <h3>One Piece</h3>
+        <div class="rank">#4 · Ongoing</div>
+        <p>Adventure · 1000+ Episodes</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="telegram">
-<a href="https://t.me/Anime_Chat_Group_Ultra" target="_blank">⚡ Join Guys<br>Anime Point GC<br><small>Tap to Join Telegram</small></a>
-</div>
-</div>
+<!-- QUOTES -->
+<section id="quotes">
+  <h2 class="section-title">💬 Legendary Anime Quotes</h2>
+  <div class="quote-box">
+    Those who abandon their friends are worse than scum.
+    <span class="author">— Kakashi Hatake (Naruto)</span>
+  </div>
+  <div class="quote-box">
+    No matter how deep the night, it always turns to day, eventually.
+    <span class="author">— Brook (One Piece)</span>
+  </div>
+  <div class="quote-box">
+    People's lives don't end when they die. It ends when they lose faith.
+    <span class="author">— Itachi Uchiha (Naruto)</span>
+  </div>
+</section>
 
-<!-- CONTENT - SAMNE SAAF -->
-<div class="content">
+<!-- QUIZ -->
+<section id="quiz">
+  <h2 class="section-title">🎯 Which Anime Character Are You?</h2>
+  <div class="quiz-box">
+    <h3>What's your vibe?</h3>
+    <div class="quiz-options">
+      <button onclick="quizAnswer('Naruto 🍥')">Always hyper & never give up!</button>
+      <button onclick="quizAnswer('Levi ⚔️')">Calm, cool & OP</button>
+      <button onclick="quizAnswer('Luffy 🏴‍☠️')">Free spirit who loves food</button>
+      <button onclick="quizAnswer('Gojo 👁️')">Chaotic but the strongest</button>
+    </div>
+    <div id="quizResult"></div>
+  </div>
+</section>
 
-<div id="home" class="section active">
-<div class="card"><h2>🙏 Welcome to Anime Point!</h2><p>Side se koi bhi Category chuno. Samne kuch nahi rakha hai, sab Category me hai.</p><br>
-<p>🎮 Games ke liye Games dabao<br>🎵 Gaane ke liye Gaane dabao<br>💖 Sneha se baat ke liye Sneha dabao</p></div>
-</div>
+<!-- STATS -->
+<section id="stats">
+  <h2 class="section-title">📊 Otaku Stats</h2>
+  <div class="status">
+    <div class="stat"><div class="num">500+</div><div class="lbl">Anime Reviewed</div></div>
+    <div class="stat"><div class="num">10K+</div><div class="lbl">Fellow Otakus</div></div>
+    <div class="stat"><div class="num">50+</div><div class="lbl">Waifu Polls</div></div>
+    <div class="stat"><div class="num">∞</div><div class="lbl">Love for Anime</div></div>
+  </div>
+</section>
 
-<!-- GAMES -->
-<div id="games" class="section">
-<h2>🎮 Sab Games - Tap karo, khelo</h2><br>
-<div class="grid">
-<div class="gamebox" onclick="playGame('Tic Tac Toe')">❌ Tic Tac Toe<br><small>Tap to Play</small></div>
-<div class="gamebox" onclick="playGame('Number Guess')">🔢 Number Guess</div>
-<div class="gamebox" onclick="playGame('Stone Paper Scissor')">✂️ Stone Paper Scissor</div>
-<div class="gamebox" onclick="playGame('Ahi j Ramo')">🎲 Ahi j Ramo!</div>
-<div class="gamebox" onclick="playGame('Memory Game')">🧠 Memory Game</div>
-<div class="gamebox" onclick="playGame('Snake Game')">🐍 Snake Game</div>
-<div class="gamebox" onclick="playGame('Ludo Mini')">🎯 Ludo Mini</div>
-<div class="gamebox" onclick="playGame('Car Racing')">🏎️ Car Racing</div>
-</div>
-<div class="card" id="gameArea" style="display:none;margin-top:15px"><h3 id="gameTitle"></h3><p id="gameText"></p><button onclick="guessGame()">Play / Guess</button></div>
-</div>
-
-<!-- SONGS - 20 HINDI GAANE -->
-<div id="songs" class="section">
-<h2>🎵 20 Hindi Gaane - YouTube</h2><br>
-<div id="songList"></div>
-</div>
-
-<!-- SNEHA BOT -->
-<div id="sneha" class="section">
-<div class="card"><h2>💖 Sneha - Bestie</h2><p>Hi! Main Sneha hu, teri bestie! Kuch bhi bol de! 🥰</p><div id="chat" style="background:#111;padding:10px;border-radius:10px;min-height:150px;margin-top:10px"></div><input id="msg" placeholder="Sneha ko kuch likho..."><button onclick="sendMsg()">Send 💬</button></div>
-</div>
-
-<!-- RADHA RANI -->
-<div id="radha" class="section">
-<h2>🦚 Radha Rani Photos</h2><br>
-<div class="radha-grid">
-<img src="https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?w=400">
-<img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400">
-<img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=400">
-<img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=400">
-<img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400">
-<img src="https://images.unsplash.com/photo-1604004555489-723a93d6ce74?w=400">
-</div>
-<p style="margin-top:10px;color:#ffcc00">Radhe Radhe! 🙏 Tu aur photos bolega to aur add kar dunga.</p>
-</div>
-
-<!-- RAJGRAM - INSTA JAISA -->
-<div id="rajgram" class="section">
-<h2>📸 Rajgram - Insta Jaisa</h2><br>
-<div class="card"><div class="profile"><img src="https://i.pravatar.cc/100?img=12"><div><b>raj_boy_01</b><br><small>Online</small></div></div><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" style="width:100%;border-radius:12px"><br><br><button onclick="alert('Message khula!')">💬 Message</button><button onclick="alert('Calling...')">📞 Call</button><button onclick="alert('Voice Chat Started!')">🎙️ Voice Chat</button></div>
-<div class="card"><div class="profile"><img src="https://i.pravatar.cc/100?img=32"><div><b>sneha_bestie</b><br><small>Active now</small></div></div><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600" style="width:100%;border-radius:12px"><br><br><button onclick="alert('Message khula!')">💬 Message</button><button onclick="alert('Calling...')">📞 Call</button><button onclick="alert('Voice Chat Started!')">🎙️ Voice Chat</button></div>
-</div>
-
-</div>
-</div>
+<!-- FOOTER -->
+<footer>
+  Made with <span class="heart">❤️</span> by an Otaku · © 2026 Otaku Haven オタクの楽園
+  <br><br>
+  <span style="font-size:12px;">Try the Konami Code for a surprise! 👀 (↑↑↓↓←→←→BA)</span>
+</footer>
 
 <script>
-function show(id,el){
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
-if(el) el.classList.add('active');
-}
-let songs=[
-["Tum Se Hi","Tum Se Hi - Jab We Met"],["Raabta","Raabta"],["Tera Ban Jaunga","Tera Ban Jaunga"],["Kesariya","Kesariya"],["Chaiyya Chaiyya","Chaiyya Chaiyya"],["Tum Hi Ho","Tum Hi Ho"],["Apna Bana Le","Apna Bana Le"],["Kal Ho Naa Ho","Kal Ho Naa Ho"],["Mast Magan","Mast Magan"],["Agar Tum Saath Ho","Agar Tum Saath Ho"],["Hawayein","Hawayein"],["Raatan Lambiyan","Raatan Lambiyan"],["Phir Bhi Tumko Chaahunga","Phir Bhi Tumko Chaahunga"],["Dil Diyan Gallan","Dil Diyan Gallan"],["Bekhayali","Bekhayali"],["Shayad","Shayad"],["Tujhe Kitna Chahne Lage","Tujhe Kitna Chahne Lage"],["Jab Tak","Jab Tak"],["Mere Sohneya","Mere Sohneya"],["O Maahi","O Maahi"]
-];
-let ytIds=["v5y5x2R3Qj0","zwe8q5_2T2o","o1uT9hSS3k4","BddP6PYo2H8","P0b8v3l2tTA","IJq0yyWug1k","R0X8oFfZ7iQ","g5JcJbGJi6U","wM9w6W5k5aQ","xRb8hZ2e2Rk","cYOB941gyXI","G0YgVqZ7QjI","7-7x2g2gL2o","Sa7tIqJz5J0","Z2V7iN5K7Qw","mC6qYg5q5Xw","kX5X5X5X5Xw","o1uT9hSS3k4","R0X8oFfZ7iQ","v5y5x2R3Qj0"];
-let html="";
-songs.forEach((s,i)=>{
-html+=`<div class="card song"><h3>${i+1}. ${s[0]}</h3><iframe src="https://www.youtube.com/embed/${ytIds[i]}" frameborder="0" allowfullscreen></iframe><br><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[1])}" target="_blank" style="color:#ffcc00">▶ YouTube pe Khol</a></div>`;
-});
-document.getElementById('songList').innerHTML=html;
+  // LOADING SCREEN
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const l = document.getElementById('loader');
+      l.style.opacity = '0';
+      setTimeout(() => l.style.display = 'none', 800);
+    }, 1800);
+  });
 
-function playGame(name){
-let a=document.getElementById('gameArea');a.style.display='block';
-document.getElementById('gameTitle').innerText=name;
-document.getElementById('gameText').innerText=name+" khelne ke liye Guess dabao! Jaldi hi full game add hoga.";
-}
-function guessGame(){let n=Math.floor(Math.random()*10)+1;alert("Mera number tha: "+n+" - Tu jeet gaya bhai! 🎉");}
-function sendMsg(){
-let m=document.getElementById('msg').value;if(!m) return;
-let c=document.getElementById('chat');
-c.innerHTML+=`<p><b>Tu:</b> ${m}</p>`;
-let replies=["Areee wah! 😍","Haan bhai, sahi bola!","Tu to best hai yaar! 💖","Radhe Radhe! 🦚","Aur bata, kya chal raha hai?","Hahaha, tu funny hai! 😂"];
-let r=replies[Math.floor(Math.random()*replies.length)];
-setTimeout(()=>{c.innerHTML+=`<p><b>Sneha:</b> ${r}</p>`},600);
-document.getElementById('msg').value="";
-}
+  // DARK/LIGHT MODE
+  function toggleMode() {
+    document.body.classList.toggle('light');
+  }
+
+  // QUIZ
+  function quizAnswer(name) {
+    document.getElementById('quizResult').innerHTML = 
+      `You are... <span style="color:var(--neon-cyan)">${name}</span>! 🎉<br><small style="color:#888">Sugoi desu ne!</small>`;
+  }
+
+  // KONAMI CODE EASTER EGG
+  let keys = [];
+  const code = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  document.addEventListener('keydown', (e) => {
+    keys.push(e.key);
+    keys = keys.slice(-10);
+    if (keys.join(',') === code.join(',')) {
+      const egg = document.getElementById('easterEgg');
+      egg.style.display = 'flex';
+      setTimeout(() => egg.style.display = 'none', 3000);
+    }
+  });
+
+  // SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
 </script>
 </body>
-</html>
+  </html>
