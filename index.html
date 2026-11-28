@@ -13,7 +13,7 @@
       padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
       position: sticky; top: 0; z-index: 50;
     }
-    .logo { font-size: 22px; font-weight: 800; color: #38bdf8; letter-spacing: 0.5px; cursor: pointer; }
+    .logo { font-size: 22px; font-weight: 800; color: #38bdf8; letter-spacing: 0.5px; cursor: pointer; background: none; border: none; }
     .logo span { color: #fff; }
     .badge { background: #1e293b; color: #38bdf8; font-size: 12px; padding: 4px 10px; border-radius: 20px; border: 1px solid #334155; }
 
@@ -34,14 +34,14 @@
     .container { max-width: 960px; margin: 0 auto; padding: 16px; flex: 1; width: 100%; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .tool-card {
+      display: block; width: 100%; text-align: left;
       background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 20px;
-      transition: transform 0.15s, border-color 0.15s; cursor: pointer; user-select: none;
-      -webkit-tap-highlight-color: rgba(56, 189, 248, 0.2);
+      cursor: pointer; color: inherit;
     }
-    .tool-card:active, .tool-card:hover { transform: scale(0.99); border-color: #38bdf8; }
-    .tool-icon { font-size: 30px; margin-bottom: 10px; pointer-events: none; }
-    .tool-card h3 { font-size: 18px; margin-bottom: 6px; color: #f8fafc; pointer-events: none; }
-    .tool-card p { font-size: 13px; color: #94a3b8; line-height: 1.4; pointer-events: none; }
+    .tool-card:active, .tool-card:hover { border-color: #38bdf8; background: #131c31; }
+    .tool-icon { font-size: 30px; margin-bottom: 10px; }
+    .tool-card h3 { font-size: 18px; margin-bottom: 6px; color: #f8fafc; }
+    .tool-card p { font-size: 13px; color: #94a3b8; line-height: 1.4; }
 
     .workspace {
       display: none; background: #0f172a; border: 1px solid #1e293b;
@@ -60,7 +60,6 @@
       background: #0284c7; color: #fff; border: none; padding: 13px 18px;
       border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 15px; width: 100%;
     }
-    .btn-primary:active { background: #0369a1; }
 
     .result-box {
       margin-top: 16px; padding: 16px; background: #090d16; border: 1px dashed #334155;
@@ -84,7 +83,7 @@
 <body>
 
   <header>
-    <div class="logo" onclick="goHome()">Raj<span>Tools</span></div>
+    <button type="button" class="logo" onclick="goHome()">Raj<span>Tools</span></button>
     <div class="badge">100% Free & Fast</div>
   </header>
 
@@ -92,53 +91,53 @@
     <h1>Smart Daily Web Tools</h1>
     <p>No login, no ads, instant browser tools built by Raj.</p>
     <div class="search-box">
-      <input type="text" id="tool-search" placeholder="Search tools (QR, Font, Image, Password)..." />
+      <input type="text" id="tool-search" placeholder="Search tools (QR, Font, Image, Password)..." onkeyup="filterTools()" />
     </div>
   </section>
 
   <main class="container">
     <div class="grid" id="tools-grid">
-      <div class="tool-card" data-tool="qr" onclick="openTool('qr')">
+      <button type="button" class="tool-card" onclick="openTool('qr')">
         <div class="tool-icon">📱</div>
         <h3>QR Code Generator</h3>
         <p>Create instant QR codes for any link, text, or social profile and download as PNG.</p>
-      </div>
+      </button>
 
-      <div class="tool-card" data-tool="font" onclick="openTool('font')">
+      <button type="button" class="tool-card" onclick="openTool('font')">
         <div class="tool-icon">✨</div>
         <h3>Stylish Name & Bio</h3>
         <p>Generate cool gaming names (FF/BGMI) and stylish Instagram bio fonts with 1-click copy.</p>
-      </div>
+      </button>
 
-      <div class="tool-card" data-tool="img" onclick="openTool('img')">
+      <button type="button" class="tool-card" onclick="openTool('img')">
         <div class="tool-icon">🖼️</div>
         <h3>Image Compressor</h3>
         <p>Reduce photo file size directly in your browser without uploading to any server.</p>
-      </div>
+      </button>
 
-      <div class="tool-card" data-tool="pass" onclick="openTool('pass')">
+      <button type="button" class="tool-card" onclick="openTool('pass')">
         <div class="tool-icon">🔐</div>
         <h3>Password Generator</h3>
         <p>Generate strong, unbreakable passwords for your accounts in one click.</p>
-      </div>
+      </button>
     </div>
 
     <!-- 1. QR Tool -->
     <div class="workspace" id="tool-qr">
-      <button class="back-btn" onclick="goHome()">← All Tools</button>
+      <button type="button" class="back-btn" onclick="goHome()">← All Tools</button>
       <h2>📱 QR Code Generator</h2>
       <input type="text" id="qr-text" class="input-field" placeholder="Enter URL or text (e.g. https://github.io)" />
-      <button class="btn-primary" onclick="makeQR()">Generate QR Code</button>
+      <button type="button" class="btn-primary" onclick="makeQR()">Generate QR Code</button>
       <div class="result-box" id="qr-result" style="display:none;">
         <img id="qr-img" src="" alt="QR Code" style="width:190px; height:190px; border-radius:8px; background:#fff; padding:8px;" />
         <br><br>
-        <button class="copy-sm" style="padding:9px 18px;" onclick="downloadQR()">Download QR PNG</button>
+        <button type="button" class="copy-sm" style="padding:9px 18px;" onclick="downloadQR()">Download QR PNG</button>
       </div>
     </div>
 
     <!-- 2. Stylish Font Tool -->
     <div class="workspace" id="tool-font">
-      <button class="back-btn" onclick="goHome()">← All Tools</button>
+      <button type="button" class="back-btn" onclick="goHome()">← All Tools</button>
       <h2>✨ Stylish Name & Bio Maker</h2>
       <input type="text" id="font-input" class="input-field" placeholder="Type your name (e.g. Raj Gamer)..." oninput="makeFonts()" />
       <div id="font-list"></div>
@@ -146,12 +145,12 @@
 
     <!-- 3. Image Compressor Tool -->
     <div class="workspace" id="tool-img">
-      <button class="back-btn" onclick="goHome()">← All Tools</button>
+      <button type="button" class="back-btn" onclick="goHome()">← All Tools</button>
       <h2>🖼️ Instant Image Compressor</h2>
       <input type="file" id="img-file" accept="image/*" class="input-field" />
       <label style="font-size:13px; color:#94a3b8;">Quality: <span id="q-val">60</span>%</label>
       <input type="range" id="img-quality" min="10" max="90" value="60" style="width:100%; margin:8px 0 14px;" oninput="document.getElementById('q-val').textContent=this.value" />
-      <button class="btn-primary" onclick="compressImg()">Compress Image</button>
+      <button type="button" class="btn-primary" onclick="compressImg()">Compress Image</button>
       <div class="result-box" id="img-result" style="display:none;">
         <p id="img-stats" style="font-size:14px; color:#38bdf8; margin-bottom:12px;"></p>
         <a id="img-download" href="" download="compressed-rajtools.jpg" class="copy-sm" style="text-decoration:none; padding:9px 18px; display:inline-block;">Download Compressed Image</a>
@@ -160,15 +159,15 @@
 
     <!-- 4. Password Tool -->
     <div class="workspace" id="tool-pass">
-      <button class="back-btn" onclick="goHome()">← All Tools</button>
+      <button type="button" class="back-btn" onclick="goHome()">← All Tools</button>
       <h2>🔐 Strong Password Generator</h2>
       <label style="font-size:13px; color:#94a3b8;">Length: <span id="len-val">14</span> characters</label>
       <input type="range" id="pass-len" min="8" max="28" value="14" style="width:100%; margin:8px 0 14px;" oninput="document.getElementById('len-val').textContent=this.value" />
-      <button class="btn-primary" onclick="makePass()">Generate Password</button>
+      <button type="button" class="btn-primary" onclick="makePass()">Generate Password</button>
       <div class="result-box" id="pass-result" style="display:none;">
         <span id="pass-out" style="font-family:monospace; font-size:16px; color:#22c55e; word-break:break-all;"></span>
         <br><br>
-        <button class="copy-sm" style="padding:8px 16px;" onclick="copyText(document.getElementById('pass-out').textContent)">Copy Password</button>
+        <button type="button" class="copy-sm" style="padding:8px 16px;" onclick="copyText(document.getElementById('pass-out').textContent)">Copy Password</button>
       </div>
     </div>
   </main>
@@ -178,17 +177,19 @@
   </footer>
 
   <script>
-    document.getElementById('tool-search').addEventListener('input', function() {
-      const q = this.value.toLowerCase();
-      document.querySelectorAll('.tool-card').forEach(function(card) {
+    function filterTools() {
+      var q = document.getElementById('tool-search').value.toLowerCase();
+      var cards = document.querySelectorAll('.tool-card');
+      cards.forEach(function(card) {
         card.style.display = card.textContent.toLowerCase().includes(q) ? 'block' : 'none';
       });
-    });
+    }
 
     function openTool(id) {
       document.getElementById('tools-grid').style.display = 'none';
       document.getElementById('hero-section').style.display = 'none';
-      document.querySelectorAll('.workspace').forEach(function(w) {
+      var all = document.querySelectorAll('.workspace');
+      all.forEach(function(w) {
         w.style.display = 'none';
       });
       var target = document.getElementById('tool-' + id);
@@ -198,7 +199,8 @@
     }
 
     function goHome() {
-      document.querySelectorAll('.workspace').forEach(function(w) {
+      var all = document.querySelectorAll('.workspace');
+      all.forEach(function(w) {
         w.style.display = 'none';
       });
       document.getElementById('tools-grid').style.display = 'grid';
@@ -208,7 +210,4 @@
     function copyText(txt) {
       if (navigator.clipboard) {
         navigator.clipboard.writeText(txt).then(function() {
-          alert("Copied: " + txt);
-        });
-      } else {
   
