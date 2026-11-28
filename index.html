@@ -1,180 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Otaku Haven - @Agni4x</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#090712;color:#fff;padding-bottom:90px}
-header{position:sticky;top:0;z-index:99;background:#0d0a1a;padding:12px 16px;border-bottom:1px solid #ff2e4c;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:1.3rem;font-weight:800;color:#ff2e4c}
-.pill{background:#1c1226;border:1px solid #00f5ff;color:#00f5ff;padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:700}
-.creator{max-width:560px;margin:14px auto;background:linear-gradient(135deg,#240e1d,#130d26);border:2px solid #ff2e4c;border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px}
-.creator img{width:85px;height:85px;border-radius:10px;object-fit:cover;border:2px solid #ff2e4c}
-.tag{background:#ff2e4c;color:#fff;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:10px;display:inline-block;margin-bottom:4px}
-nav{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;background:#110d21;border-bottom:1px solid #291f47}
-nav button{background:#1e1838;color:#fff;border:1px solid #3c2f6e;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer;white-space:nowrap}
-nav button.active{background:#ff2e4c;border-color:#ff2e4c}
-.box{max-width:600px;margin:16px auto;padding:16px;background:#151129;border:1px solid #33275c;border-radius:14px}
-.song{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#1e1838;border:1px solid #352963;border-radius:10px;margin-top:8px;cursor:pointer}
-.song:active,.song.active{border-color:#00f5ff;background:#29204d}
-.btn{background:#ff2e4c;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:10px;width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:12px}
-.card{background:#1b1633;border:1px solid #33275c;border-radius:10px;overflow:hidden}
-.card img{width:100%;height:190px;object-fit:cover}
-.card p{padding:8px;font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hidden{display:none}
-.player{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:92%;max-width:500px;background:#1b1129;border:2px solid #ff2e4c;border-radius:30px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:99}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="brand">Otaku Haven オタク</div>
-  <div class="pill">● Live @Agni4x</div>
-</header>
-
-<div style="padding:0 12px">
-  <div class="creator">
-    <img src="https://myanimelist.net" alt="Itachi">
-    <div>
-      <span class="tag">🔥 Creator @Agni4x</span>
-      <h3 style="font-size:1rem">Uchiha Itachi • Susanoo Edition</h3>
-      <p style="font-size:.76rem;color:#ccc;margin-top:3px">"Har insaan apni hi soch ke pinjare mein qaid hai."</p>
-    </div>
+<!-- RajGram Live Chat Section (GitHub Pages Compatible) -->
+<div id="live-chat" style="background:#0d0d0d; border:1px solid #222; border-radius:10px; padding:12px; margin:12px;">
+  <h3 style="color:#0095f6; margin-bottom:8px;">🔴 RajGram Live Room</h3>
+  <div id="messages" style="height:220px; overflow-y:auto; background:#000; padding:10px; border-radius:8px; margin-bottom:8px; font-size:14px;"></div>
+  <div style="display:flex; gap:6px;">
+    <input id="username" placeholder="Name" style="width:90px; padding:8px; background:#1a1a1a; border:none; color:#fff; border-radius:6px;" />
+    <input id="msg-input" placeholder="Type live message..." style="flex:1; padding:8px; background:#1a1a1a; border:none; color:#fff; border-radius:6px;" />
+    <button onclick="sendMsg()" style="background:#0095f6; color:#fff; border:none; padding:8px 14px; border-radius:6px; font-weight:bold;">Send</button>
   </div>
 </div>
 
-<nav>
-  <button id="b-songs" class="active" onclick="openTab('songs')">🎵 Hindi Anime Songs</button>
-  <button id="b-anime" onclick="openTab('anime')">🔥 Infinite Anime</button>
-  <button id="b-vs" onclick="openTab('vs')">⚔️ VS Battles</button>
-</nav>
+<!-- Firebase SDK (Works directly on GitHub Pages) -->
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getDatabase, ref, push, onChildAdded } from "https://gstatic.com";
 
-<!-- TAB 1: HINDI ANIME SONGS -->
-<div id="t-songs" class="box">
-  <h3 style="color:#00f5ff;text-align:center;margin-bottom:10px">🎵 Hindi Vibe × Anime Characters</h3>
-  <div style="background:#21142b;border:1px solid #ff2e4c;padding:12px;border-radius:10px;text-align:center">
-    <b id="nowTitle">Tap any song below to Play 🎵</b>
-    <div style="margin-top:8px;display:flex;gap:10px;justify-content:center">
-      <button class="btn" style="width:auto;margin:0" onclick="togglePlay()">⏯️ Play / Pause</button>
-      <button class="btn" style="width:auto;margin:0;background:#00f5ff;color:#000" onclick="nextTrack()">⏭️ Next</button>
-    </div>
-  </div>
-  <div id="songList"></div>
-</div>
+  // Yahan apna Firebase Config paste karein:
+  const firebaseConfig = {
+    databaseURL: "YOUR_FIREBASE_DATABASE_URL"
+  };
 
-<!-- TAB 2: INFINITE ANIME -->
-<div id="t-anime" class="box hidden">
-  <h3 style="color:#00f5ff;text-align:center">🔥 Infinite Anime & Characters</h3>
-  <div style="display:flex;gap:6px;margin-top:10px">
-    <input id="qIn" placeholder="Search Naruto, Gojo, Itachi..." style="flex:1;padding:10px;border-radius:8px;border:1px solid #44357a;background:#0e0b1c;color:#fff">
-    <button class="btn" style="width:auto;margin:0" onclick="searchAnime()">Search</button>
-  </div>
-  <div id="animeGrid" class="grid"></div>
-  <button class="btn" onclick="loadAnime()">⬇️ Aur Load Karein (Infinite)</button>
-</div>
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const chatRef = ref(db, "rajgram_live_chat");
 
-<!-- TAB 3: VS BATTLES -->
-<div id="t-vs" class="box hidden" style="text-align:center">
-  <h3 style="color:#00f5ff;margin-bottom:12px">⚔️ Tap Your Winner</h3>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-    <div onclick="vote(1)" style="background:#1e1838;padding:14px;border-radius:10px;border:1px solid #ff2e4c;cursor:pointer">
-      <div style="font-size:2rem" id="e1">👁️</div><b id="n1">Itachi Uchiha</b><div id="v1" style="color:#ff2e4c;margin-top:5px">55 Votes</div>
-    </div>
-    <div onclick="vote(2)" style="background:#1e1838;padding:14px;border-radius:10px;border:1px solid #00f5ff;cursor:pointer">
-      <div style="font-size:2rem" id="e2">🤞</div><b id="n2">Satoru Gojo</b><div id="v2" style="color:#00f5ff;margin-top:5px">48 Votes</div>
-    </div>
-  </div>
-  <button class="btn" onclick="nextMatch()">Next Battle ⚡</button>
-</div>
+  window.sendMsg = function() {
+    const user = document.getElementById("username").value.trim() || "Guest";
+    const text = document.getElementById("msg-input").value.trim();
+    if (!text) return;
+    push(chatRef, { user, text });
+    document.getElementById("msg-input").value = "";
+  };
 
-<div class="player">
-  <span id="miniTxt" style="font-size:.8rem;font-weight:700">🎵 Ready to Play</span>
-  <button class="btn" style="width:auto;margin:0;padding:6px 14px" onclick="togglePlay()">⏯️</button>
-</div>
-
-<audio id="aud"></audio>
-
-<script>
-const songs = [
-  {t:"1. Khamoshi & Dard (Itachi Uchiha Vibe)", u:"https://soundhelix.com"},
-  {t:"2. Aarambh Hai Prachand (Madara God Mode)", u:"https://soundhelix.com"},
-  {t:"3. Tera Fitoor × Infinity (Satoru Gojo)", u:"https://soundhelix.com"},
-  {t:"4. Zinda Hai Toh (Naruto Hokage Dream)", u:"https://soundhelix.com"},
-  {t:"5. Shadow Monarch Rise (Sung Jin-Woo)", u:"https://soundhelix.com"}
-];
-let cur = 0, aud = document.getElementById('aud');
-const listDiv = document.getElementById('songList');
-songs.forEach((s, i) => {
-  listDiv.innerHTML += `<div class="song" id="s-${i}" onclick="playIdx(${i})"><span style="font-size:.86rem;font-weight:700">${s.t}</span><span style="color:#00f5ff;font-size:.8rem">▶ Play</span></div>`;
-});
-
-function playIdx(i){
-  cur = i;
-  aud.src = songs[i].u;
-  aud.play();
-  document.getElementById('nowTitle').innerText = "🔊 Playing: " + songs[i].t;
-  document.getElementById('miniTxt').innerText = "🔊 " + songs[i].t;
-  document.querySelectorAll('.song').forEach(el => el.classList.remove('active'));
-  document.getElementById('s-'+i).classList.add('active');
-}
-function togglePlay(){
-  if(!aud.src) return playIdx(0);
-  aud.paused ? aud.play() : aud.pause();
-}
-function nextTrack(){ playIdx((cur + 1) % songs.length); }
-
-function openTab(tab){
-  ['songs','anime','vs'].forEach(x => {
-    document.getElementById('t-'+x).classList.add('hidden');
-    document.getElementById('b-'+x).classList.remove('active');
+  onChildAdded(chatRef, (snapshot) => {
+    const data = snapshot.val();
+    const box = document.getElementById("messages");
+    box.insertAdjacentHTML("beforeend", `<div style="margin-bottom:6px;"><b style="color:#38bdf8;">${data.user}:</b> ${data.text}</div>`);
+    box.scrollTop = box.scrollHeight;
   });
-  document.getElementById('t-'+tab).classList.remove('hidden');
-  document.getElementById('b-'+tab).classList.add('active');
-  if(tab === 'anime' && pg === 1) loadAnime();
-}
-
-let pg = 1;
-async function loadAnime(){
-  const r = await fetch(`https://jikan.moe{pg}&limit=10`);
-  const d = await r.json();
-  d.data.forEach(a => {
-    document.getElementById('animeGrid').innerHTML += `<div class="card"><img src="${a.images.jpg.image_url}"><p>⭐ ${a.score} • ${a.title}</p></div>`;
-  });
-  pg++;
-}
-async function searchAnime(){
-  const q = document.getElementById('qIn').value;
-  if(!q) return;
-  const r = await fetch(`https://jikan.moe{q}&limit=12`);
-  const d = await r.json();
-  document.getElementById('animeGrid').innerHTML = '';
-  d.data.forEach(a => {
-    document.getElementById('animeGrid').innerHTML += `<div class="card"><img src="${a.images.jpg.image_url}"><p>${a.title}</p></div>`;
-  });
-}
-
-const matches = [
-  ["👁️","Itachi Uchiha",55,"🤞","Satoru Gojo",48],
-  ["🌑","Madara Uchiha",62,"👹","Ryomen Sukuna",59],
-  ["🍥","Naruto Uzumaki",70,"👒","Monkey D. Luffy",68]
-];
-let m = 0;
-function vote(w){
-  if(w===1) matches[m]++; else matches[m]++;
-  document.getElementById('v1').innerText = matches[m] + " Votes";
-  document.getElementById('v2').innerText = matches[m] + " Votes";
-}
-function nextMatch(){
-  m = (m + 1) % matches.length;
-  document.getElementById('e1').innerText = matches[m];
-  document.getElementById('n1').innerText = matches[m];
-  document.getElementById('v1').innerText = matches[m] + " Votes";
-  document.getElementById('e2').innerText = matches[m];
-  document.getElementById('n2').innerText = matches[m];
-  document.getElementById('v2').innerText = matches[m] + " Votes";
-}
 </script>
-</body>
-</html>
