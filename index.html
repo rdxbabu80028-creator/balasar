@@ -1,3 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RajTools — Free Online Utility Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #090d16; color: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; }
+
+    header {
+      background: #0f172a; border-bottom: 1px solid #1e293b;
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .logo { font-size: 22px; font-weight: 800; color: #38bdf8; letter-spacing: 0.5px; }
+    .logo span { color: #fff; }
+    .badge { background: #1e293b; color: #38bdf8; font-size: 12px; padding: 4px 10px; border-radius: 20px; border: 1px solid #334155; }
+
+    .hero {
+      text-align: center; padding: 32px 16px 24px;
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 75%);
+    }
+    .hero h1 { font-size: 26px; margin-bottom: 8px; }
+    .hero p { color: #94a3b8; font-size: 14px; max-width: 500px; margin: 0 auto 18px; }
+    .search-box {
+      max-width: 420px; margin: 0 auto; display: flex; background: #1e293b;
+      border: 1px solid #334155; border-radius: 10px; padding: 4px 12px;
+    }
+    .search-box input {
+      width: 100%; background: transparent; border: none; color: #fff; padding: 10px 4px; outline: none; font-size: 14px;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; flex: 1; width: 100%; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .tool-card {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 20px;
+      transition: transform 0.2s, border-color 0.2s; cursor: pointer;
+    }
+    .tool-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .tool-icon { font-size: 30px; margin-bottom: 10px; }
+    .tool-card h3 { font-size: 18px; margin-bottom: 6px; color: #f8fafc; }
+    .tool-card p { font-size: 13px; color: #94a3b8; line-height: 1.4; }
+
+    .workspace {
+      display: none; background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 14px; padding: 20px; margin-top: 10px;
+    }
+    .back-btn {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; margin-bottom: 16px;
+    }
+    .workspace h2 { color: #38bdf8; margin-bottom: 14px; font-size: 20px; }
+    .input-field {
+      width: 100%; padding: 12px; background: #090d16; border: 1px solid #334155;
+      color: #fff; border-radius: 8px; margin-bottom: 12px; font-size: 14px;
+    }
+    .btn-primary {
+      background: #0284c7; color: #fff; border: none; padding: 12px 18px;
+      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; width: 100%;
+    }
+    .btn-primary:hover { background: #0369a1; }
+
+    .result-box {
+      margin-top: 16px; padding: 16px; background: #090d16; border: 1px dashed #334155;
+      border-radius: 10px; text-align: center;
+    }
+    .font-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #1e293b; padding: 10px 14px; border-radius: 8px; margin-top: 8px; font-size: 15px;
+    }
+    .copy-sm {
+      background: #38bdf8; color: #090d16; border: none; padding: 5px 10px;
+      border-radius: 6px; font-weight: bold; font-size: 12px; cursor: pointer;
+    }
+
+    footer {
+      text-align: center; padding: 18px; font-size: 13px; color: #64748b;
+      border-top: 1px solid #1e293b; margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Raj<span>Tools</span></div>
+    <div class="badge">100% Free & Fast</div>
+  </header>
+
+  <section class="hero" id="hero-section">
+    <h1>Smart Daily Web Tools</h1>
+    <p>No login, no ads, instant browser tools built by Raj.</p>
+    <div class="search-box">
+      <input type="text" id="tool-search" placeholder="Search tools (QR, Font, Image, Password)..." onkeyup="filterTools()" />
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid" id="tools-grid">
+      <div class="tool-card" onclick="openTool('qr')">
+        <div class="tool-icon">📱</div>
+        <h3>QR Code Generator</h3>
+        <p>Create instant QR codes for any link, text, or social profile and download as PNG.</p>
+      </div>
+
+      <div class="tool-card" onclick="openTool('font')">
+        <div class="tool-icon">✨</div>
+        <h3>Stylish Name & Bio</h3>
+        <p>Generate cool gaming names (FF/BGMI) and stylish Instagram bio fonts with 1-click copy.</p>
+      </div>
+
+      <div class="tool-card" onclick="openTool('img')">
+        <div class="tool-icon">🖼️</div>
+        <h3>Image Compressor</h3>
+        <p>Reduce photo file size directly in your browser without uploading to any server.</p>
+      </div>
+
+      <div class="tool-card" onclick="openTool('pass')">
+        <div class="tool-icon">🔐</div>
+        <h3>Password Generator</h3>
+        <p>Generate strong, unbreakable passwords for your accounts in one click.</p>
+      </div>
+    </div>
+
+    <div class="workspace" id="tool-qr">
+      <button class="back-btn" onclick="goHome()">← All Tools</button>
+      <h2>📱 QR Code Generator</h2>
+      <input type="text" id="qr-text" class="input-field" placeholder="Enter URL or text (e.g. https://github.io)" />
+      <button class="btn-primary" onclick="makeQR()">Generate QR Code</button>
+      <div class="result-box" id="qr-result" style="display:none;">
+        <img id="qr-img" src="" alt="QR Code" style="width:180px; height:180px; border-radius:8px; background:#fff; padding:8px;" />
+        <br><br>
+        <a id="qr-download" href="" download="rajtools-qr.png" class="copy-sm" style="text-decoration:none; padding:8px 16px;">Download QR</a>
+      </div>
+    </div>
+
+    <div class="workspace" id="tool-font">
+      <button class="back-btn" onclick="goHome()">← All Tools</button>
+      <h2>✨ Stylish Name & Bio Maker</h2>
+      <input type="text" id="font-input" class="input-field" placeholder="Type your name (e.g. Raj Gamer)..." onkeyup="makeFonts()" />
+      <div id="font-list"></div>
+    </div>
+
+    <div class="workspace" id="tool-img">
+      <button class="back-btn" onclick="goHome()">← All Tools</button>
+      <h2>🖼️ Instant Image Compressor</h2>
+      <input type="file" id="img-file" accept="image/*" class="input-field" />
+      <label style="font-size:13px; color:#94a3b8;">Quality: <span id="q-val">60</span>%</label>
+      <input type="range" id="img-quality" min="10" max="90" value="60" style="width:100%; margin:8px 0 14px;" oninput="document.getElementById('q-val').textContent=this.value" />
+      <button class="btn-primary" onclick="compressImg()">Compress Image</button>
+      <div class="result-box" id="img-result" style="display:none;">
+        <p id="img-stats" style="font-size:13px; color:#38bdf8; margin-bottom:10px;"></p>
+        <a id="img-download" href="" download="compressed-rajtools.jpg" class="copy-sm" style="text-decoration:none; padding:8px 16px;">Download Compressed Image</a>
+      </div>
+    </div>
+
+    <div class="workspace" id="tool-pass">
+      <button class="back-btn" onclick="goHome()">← All Tools</button>
+      <h2>🔐 Strong Password Generator</h2>
+      <label style="font-size:13px; color:#94a3b8;">Length: <span id="len-val">14</span> characters</label>
+      <input type="range" id="pass-len" min="8" max="28" value="14" style="width:100%; margin:8px 0 14px;" oninput="document.getElementById('len-val').textContent=this.value" />
+      <button class="btn-primary" onclick="makePass()">Generate Password</button>
+      <div class="result-box" id="pass-result" style="display:none;">
+        <span id="pass-out" style="font-family:monospace; font-size:16px; color:#22c55e;"></span>
         <button class="copy-sm" style="margin-left:10px;" onclick="copyText(document.getElementById('pass-out').textContent)">Copy</button>
       </div>
     </div>
@@ -53,46 +217,4 @@
         `父 ${txt} 父`
       ];
       const list = document.getElementById('font-list');
-      list.innerHTML = styles.map(s => `
-        <div class="font-item">
-          <span>${s}</span>
-          <button class="copy-sm" onclick="copyText('${s}')">Copy</button>
-        </div>
-      `).join('');
-    }
-
-    function compressImg() {
-      const file = document.getElementById('img-file').files[0];
-      if (!file) return alert("Please select an image first!");
-      const quality = document.getElementById('img-quality').value / 100;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          canvas.width = img.width;
-          canvas.height = img.height;
-          canvas.getContext('2d').drawImage(img, 0, 0);
-          const dataUrl = canvas.toDataURL('image/jpeg', quality);
-          const oldKB = Math.round(file.size / 1024);
-          const newKB = Math.round((dataUrl.length * 3 / 4) / 1024);
-          document.getElementById('img-stats').textContent = `Original: ${oldKB} KB → Compressed: ${newKB} KB`;
-          document.getElementById('img-download').href = dataUrl;
-          document.getElementById('img-result').style.display = 'block';
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function makePass() {
-      const len = document.getElementById('pass-len').value;
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*";
-      let pass = "";
-      for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
-      document.getElementById('pass-out').textContent = pass;
-      document.getElementById('pass-result').style.display = 'block';
-    }
-  </script>
-</body>
-</html>
+                
