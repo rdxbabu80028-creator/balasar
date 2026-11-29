@@ -1,213 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RajTools — Free Online Utility Hub</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: #090d16; color: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; }
-
-    header {
-      background: #0f172a; border-bottom: 1px solid #1e293b;
-      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 50;
-    }
-    .logo { font-size: 22px; font-weight: 800; color: #38bdf8; letter-spacing: 0.5px; cursor: pointer; background: none; border: none; }
-    .logo span { color: #fff; }
-    .badge { background: #1e293b; color: #38bdf8; font-size: 12px; padding: 4px 10px; border-radius: 20px; border: 1px solid #334155; }
-
-    .hero {
-      text-align: center; padding: 28px 16px 20px;
-      background: radial-gradient(circle at top, #1e293b 0%, #090d16 75%);
-    }
-    .hero h1 { font-size: 25px; margin-bottom: 8px; }
-    .hero p { color: #94a3b8; font-size: 14px; max-width: 500px; margin: 0 auto 16px; }
-    .search-box {
-      max-width: 420px; margin: 0 auto; display: flex; background: #1e293b;
-      border: 1px solid #334155; border-radius: 10px; padding: 4px 12px;
-    }
-    .search-box input {
-      width: 100%; background: transparent; border: none; color: #fff; padding: 10px 4px; outline: none; font-size: 14px;
-    }
-
-    .container { max-width: 960px; margin: 0 auto; padding: 16px; flex: 1; width: 100%; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .tool-card {
-      display: block; width: 100%; text-align: left;
-      background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 20px;
-      cursor: pointer; color: inherit;
-    }
-    .tool-card:active, .tool-card:hover { border-color: #38bdf8; background: #131c31; }
-    .tool-icon { font-size: 30px; margin-bottom: 10px; }
-    .tool-card h3 { font-size: 18px; margin-bottom: 6px; color: #f8fafc; }
-    .tool-card p { font-size: 13px; color: #94a3b8; line-height: 1.4; }
-
-    .workspace {
-      display: none; background: #0f172a; border: 1px solid #1e293b;
-      border-radius: 14px; padding: 20px; margin-top: 6px;
-    }
-    .back-btn {
-      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
-      padding: 9px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; margin-bottom: 16px; font-weight: 600;
-    }
-    .workspace h2 { color: #38bdf8; margin-bottom: 14px; font-size: 20px; }
-    .input-field {
-      width: 100%; padding: 12px; background: #090d16; border: 1px solid #334155;
-      color: #fff; border-radius: 8px; margin-bottom: 12px; font-size: 15px;
-    }
-    .btn-primary {
-      background: #0284c7; color: #fff; border: none; padding: 13px 18px;
-      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 15px; width: 100%;
-    }
-
-    .result-box {
-      margin-top: 16px; padding: 16px; background: #090d16; border: 1px dashed #334155;
-      border-radius: 10px; text-align: center;
-    }
-    .font-item {
-      display: flex; justify-content: space-between; align-items: center;
-      background: #1e293b; padding: 11px 14px; border-radius: 8px; margin-top: 8px; font-size: 15px; gap: 8px;
-    }
-    .copy-sm {
-      background: #38bdf8; color: #090d16; border: none; padding: 6px 12px;
-      border-radius: 6px; font-weight: bold; font-size: 13px; cursor: pointer; flex-shrink: 0;
-    }
-
-    footer {
-      text-align: center; padding: 18px; font-size: 13px; color: #64748b;
-      border-top: 1px solid #1e293b; margin-top: 30px;
-    }
-  </style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hindi Dubbed Hub</title>
+<style>
+body{background:#111;color:white;font-family:Arial;text-align:center;margin:0}
+h1{color:#ffcc00;font-size:30px;padding:15px}
+input{padding:12px;width:85%;border-radius:20px;border:none;font-size:16px}
+.box{display:inline-block;background:#222;margin:12px;padding:12px;border-radius:15px;width:220px;vertical-align:top}
+.box img{width:100%;border-radius:10px;height:300px;object-fit:cover;background:#333}
+button{border:none;padding:9px 12px;border-radius:10px;margin:3px;font-weight:bold;cursor:pointer}
+.trailer{background:#ff0000;color:white}
+.watch{background:#ffcc00;color:black}
+#player{display:none;background:rgba(0,0,0,0.95);padding:10px;position:fixed;top:0;left:0;width:100%;height:100%;z-index:99;box-sizing:border-box}
+#player iframe{width:95%;height:70%;margin-top:20px;border:none}
+</style>
 </head>
 <body>
 
-  <header>
-    <button type="button" class="logo" onclick="goHome()">Raj<span>Tools</span></button>
-    <div class="badge">100% Free & Fast</div>
-  </header>
+<h1>🎬 HINDI DUBBED HUB 🎬</h1>
+<input id="search" onkeyup="searchMovie()" placeholder="Movie search karo... Ex: Avengers, Pushpa">
 
-  <section class="hero" id="hero-section">
-    <h1>Smart Daily Web Tools</h1>
-    <p>No login, no ads, instant browser tools built by Raj.</p>
-    <div class="search-box">
-      <input type="text" id="tool-search" placeholder="Search tools (QR, Font, Image, Password)..." onkeyup="filterTools()" />
-    </div>
-  </section>
+<div id="player">
+<button onclick="closePlayer()" style="background:white;padding:10px 20px">❌ Band Karo</button><br>
+<iframe id="video" src="" allowfullscreen allow="autoplay"></iframe>
+</div>
 
-  <main class="container">
-    <div class="grid" id="tools-grid">
-      <button type="button" class="tool-card" onclick="openTool('qr')">
-        <div class="tool-icon">📱</div>
-        <h3>QR Code Generator</h3>
-        <p>Create instant QR codes for any link, text, or social profile and download as PNG.</p>
-      </button>
+<br><br>
+<div id="allMovies">
 
-      <button type="button" class="tool-card" onclick="openTool('font')">
-        <div class="tool-icon">✨</div>
-        <h3>Stylish Name & Bio</h3>
-        <p>Generate cool gaming names (FF/BGMI) and stylish Instagram bio fonts with 1-click copy.</p>
-      </button>
+<div class="box">
+<img src="https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg">
+<h3>Avengers Endgame Hindi</h3>
+<p>⭐ 8.4 | Hindi Dubbed</p>
+<button class="trailer" onclick="play('TcMBFSGVi1c')">▶ Trailer</button><br>
+<a href="https://www.hotstar.com" target="_blank"><button class="watch">Watch on Hotstar</button></a>
+</div>
 
-      <button type="button" class="tool-card" onclick="openTool('img')">
-        <div class="tool-icon">🖼️</div>
-        <h3>Image Compressor</h3>
-        <p>Reduce photo file size directly in your browser without uploading to any server.</p>
-      </button>
+<div class="box">
+<img src="https://upload.wikimedia.org/wikipedia/en/4/4d/Avengers_Infinity_War_poster.jpg">
+<h3>Infinity War Hindi</h3>
+<p>⭐ 8.4 | Hindi Dubbed</p>
+<button class="trailer" onclick="play('6ZfuNTqbHE8')">▶ Trailer</button><br>
+<a href="https://www.hotstar.com" target="_blank"><button class="watch">Watch on Hotstar</button></a>
+</div>
 
-      <button type="button" class="tool-card" onclick="openTool('pass')">
-        <div class="tool-icon">🔐</div>
-        <h3>Password Generator</h3>
-        <p>Generate strong, unbreakable passwords for your accounts in one click.</p>
-      </button>
-    </div>
+<div class="box">
+<img src="https://upload.wikimedia.org/wikipedia/en/5/54/Avatar_The_Way_of_Water_poster.jpg">
+<h3>Avatar 2 Hindi</h3>
+<p>⭐ 7.6 | Hindi Dubbed</p>
+<button class="trailer" onclick="play('d9MyW8G1h5w')">▶ Trailer</button><br>
+<a href="https://www.hotstar.com" target="_blank"><button class="watch">Watch on Hotstar</button></a>
+</div>
 
-    <!-- 1. QR Tool -->
-    <div class="workspace" id="tool-qr">
-      <button type="button" class="back-btn" onclick="goHome()">← All Tools</button>
-      <h2>📱 QR Code Generator</h2>
-      <input type="text" id="qr-text" class="input-field" placeholder="Enter URL or text (e.g. https://github.io)" />
-      <button type="button" class="btn-primary" onclick="makeQR()">Generate QR Code</button>
-      <div class="result-box" id="qr-result" style="display:none;">
-        <img id="qr-img" src="" alt="QR Code" style="width:190px; height:190px; border-radius:8px; background:#fff; padding:8px;" />
-        <br><br>
-        <button type="button" class="copy-sm" style="padding:9px 18px;" onclick="downloadQR()">Download QR PNG</button>
-      </div>
-    </div>
+<div class="box">
+<img src="https://upload.wikimedia.org/wikipedia/en/7/7e/Pushpa_2_The_Rule_poster.jpg">
+<h3>Pushpa 2 Hindi</h3>
+<p>⭐ 8.0 | Hindi</p>
+<button class="trailer" onclick="play('g3JUbgOHgdw')">▶ Trailer</button><br>
+<a href="https://www.netflix.com" target="_blank"><button class="watch">Watch on Netflix</button></a>
+</div>
 
-    <!-- 2. Stylish Font Tool -->
-    <div class="workspace" id="tool-font">
-      <button type="button" class="back-btn" onclick="goHome()">← All Tools</button>
-      <h2>✨ Stylish Name & Bio Maker</h2>
-      <input type="text" id="font-input" class="input-field" placeholder="Type your name (e.g. Raj Gamer)..." oninput="makeFonts()" />
-      <div id="font-list"></div>
-    </div>
+</div>
 
-    <!-- 3. Image Compressor Tool -->
-    <div class="workspace" id="tool-img">
-      <button type="button" class="back-btn" onclick="goHome()">← All Tools</button>
-      <h2>🖼️ Instant Image Compressor</h2>
-      <input type="file" id="img-file" accept="image/*" class="input-field" />
-      <label style="font-size:13px; color:#94a3b8;">Quality: <span id="q-val">60</span>%</label>
-      <input type="range" id="img-quality" min="10" max="90" value="60" style="width:100%; margin:8px 0 14px;" oninput="document.getElementById('q-val').textContent=this.value" />
-      <button type="button" class="btn-primary" onclick="compressImg()">Compress Image</button>
-      <div class="result-box" id="img-result" style="display:none;">
-        <p id="img-stats" style="font-size:14px; color:#38bdf8; margin-bottom:12px;"></p>
-        <a id="img-download" href="" download="compressed-rajtools.jpg" class="copy-sm" style="text-decoration:none; padding:9px 18px; display:inline-block;">Download Compressed Image</a>
-      </div>
-    </div>
-
-    <!-- 4. Password Tool -->
-    <div class="workspace" id="tool-pass">
-      <button type="button" class="back-btn" onclick="goHome()">← All Tools</button>
-      <h2>🔐 Strong Password Generator</h2>
-      <label style="font-size:13px; color:#94a3b8;">Length: <span id="len-val">14</span> characters</label>
-      <input type="range" id="pass-len" min="8" max="28" value="14" style="width:100%; margin:8px 0 14px;" oninput="document.getElementById('len-val').textContent=this.value" />
-      <button type="button" class="btn-primary" onclick="makePass()">Generate Password</button>
-      <div class="result-box" id="pass-result" style="display:none;">
-        <span id="pass-out" style="font-family:monospace; font-size:16px; color:#22c55e; word-break:break-all;"></span>
-        <br><br>
-        <button type="button" class="copy-sm" style="padding:8px 16px;" onclick="copyText(document.getElementById('pass-out').textContent)">Copy Password</button>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    © 2026 RajTools • Built & Hosted on GitHub Pages
-  </footer>
-
-  <script>
-    function filterTools() {
-      var q = document.getElementById('tool-search').value.toLowerCase();
-      var cards = document.querySelectorAll('.tool-card');
-      cards.forEach(function(card) {
-        card.style.display = card.textContent.toLowerCase().includes(q) ? 'block' : 'none';
-      });
-    }
-
-    function openTool(id) {
-      document.getElementById('tools-grid').style.display = 'none';
-      document.getElementById('hero-section').style.display = 'none';
-      var all = document.querySelectorAll('.workspace');
-      all.forEach(function(w) {
-        w.style.display = 'none';
-      });
-      var target = document.getElementById('tool-' + id);
-      if (target) target.style.display = 'block';
-      if (id === 'font') makeFonts();
-      if (id === 'pass') makePass();
-    }
-
-    function goHome() {
-      var all = document.querySelectorAll('.workspace');
-      all.forEach(function(w) {
-        w.style.display = 'none';
-      });
-      document.getElementById('tools-grid').style.display = 'grid';
-      document.getElementById('hero-section').style.display = 'block';
-    }
-
-    function copyText(txt) {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(txt).then(function() {
-  
+<script>
+function play(id){
+document.getElementById('player').style.display='block';
+document.getElementById('video').src='https://www.youtube.com/embed/'+id+'?autoplay=1';
+}
+function closePlayer(){
+document.getElementById('player').style.display='none';
+document.getElementById('video').src='';
+}
+function searchMovie(){
+let v=document.getElementById('search').value.toLowerCase();
+let boxes=document.getElementsByClassName('box');
+for(let b of boxes){
+b.style.display=b.innerText.toLowerCase().includes(v)?'inline-block':'none';
+}
+}
+</script>
+</body>
+  </html>
