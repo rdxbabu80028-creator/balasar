@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BALASAR MUSIC</title>
 <style>
-body{background:#0a0f2a;color:#fff;font-family:Arial;margin:0;padding-bottom:140px}
+body{background:#0a0f2a;color:#fff;font-family:Arial;margin:0;padding-bottom:140px;overflow-x:hidden}
 .top{display:flex;align-items:center;justify-content:space-between;padding:12px}
 .logo{font-weight:900;font-size:22px;color:#c86bff}.logo span{color:#fff}
 .pill{background:#a5e3ff;color:#000;padding:8px 14px;border-radius:20px;font-weight:bold}
@@ -13,7 +13,7 @@ body{background:#0a0f2a;color:#fff;font-family:Arial;margin:0;padding-bottom:140
 .search input{flex:1;background:transparent;border:none;color:#fff;padding:10px;outline:none;font-size:16px}
 .search button{background:#2a3a6b;border:none;color:#fff;padding:10px 15px;border-radius:20px}
 .icons{display:flex;justify-content:space-around;margin:10px}
-.icons div{background:#16204a;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.icons div{background:#16204a;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
 .banner{margin:12px;border-radius:15px;overflow:hidden;position:relative}
 .banner img{width:100%;height:240px;object-fit:cover}
 .banner h2{position:absolute;bottom:35px;left:12px;margin:0}
@@ -27,7 +27,6 @@ body{background:#0a0f2a;color:#fff;font-family:Arial;margin:0;padding-bottom:140
 .player{position:fixed;bottom:62px;left:10px;right:10px;background:#1a1a2e;border-radius:20px;padding:10px;display:flex;align-items:center;gap:10px;z-index:19}
 .player img{width:55px;height:55px;border-radius:10px}
 .player button{width:42px;height:42px;border-radius:50%;border:none;font-size:18px}
-/* MORE MENU */
 #more{position:fixed;bottom:0;left:0;right:0;background:#1e0f35;border-radius:25px 25px 0 0;padding:15px;padding-bottom:90px;z-index:30;display:none;max-height:85vh;overflow-y:auto}
 #more .grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
 #more .box{background:#2b2547;border-radius:15px;padding:14px 5px;text-align:center;font-size:13px}
@@ -37,46 +36,68 @@ body{background:#0a0f2a;color:#fff;font-family:Arial;margin:0;padding-bottom:140
 .dot{width:40px;height:40px;border-radius:50%;display:inline-block;margin:0 4px}
 .toggle{background:#7fd8ff;color:#000;padding:8px 18px;border-radius:20px;font-weight:bold;border:none}
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:25}
+.profile-card{background:#1a0a2e;padding:20px;border-radius:20px;margin:12px}
+.badge-box{background:#2a0a4a;padding:15px;border-radius:15px;text-align:center;min-width:110px}
+.fall{position:fixed;top:-50px;z-index:100;pointer-events:none;animation:girna linear forwards}
+@keyframes girna{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
 </style>
 </head>
 <body>
 
+<!-- HOME -->
+<div id="homePage">
 <div class="top"><div class="logo">🎵 BALASAR<br><span>MUSIC</span></div><div class="pill">🏠 Home</div><div>🔍 Search</div><div class="pill2">⚡ BalasarAPI</div></div>
 <div class="search"><input id="s" onkeyup="search()" placeholder="Chill music"><button>🔍</button><button>🎤</button></div>
-<div class="icons"><div>🎛️</div><div>👑</div><div onclick="openMore()">⚙️</div><div>☀️</div><div>❄️</div><div>🤖</div><div style="background:#7b61ff">S</div></div>
+<div class="icons"><div>🎛️</div><div>👑</div><div onclick="openMore()">⚙️</div><div>☀️</div><div onclick="winterMode()">❄️</div><div>🤖</div><div style="background:#7b61ff" onclick="showProfile()">S</div></div>
 <div class="banner" onclick="play('Umqb9KENgmk','Trending Songs 2026',0)"><img src="https://i.ytimg.com/vi/Umqb9KENgmk/hqdefault.jpg"><h2>Trending Songs 2026 ❤️</h2><p>Best Hindi Love Songs | Latest Playlist</p></div>
 <div class="engine"><p>■ FULL AUDIO ENGINE</p><p>♫ Welcome to</p><h1>BALASAR <span>MUSIC</span></h1><p>Feel the Music • Live the Vibes ♫</p></div>
 <div id="list"></div>
+</div>
 
+<!-- PROFILE -->
+<div id="profilePage" style="display:none">
+<div class="profile-card">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="background:#3a2a5a;padding:5px 15px;border-radius:20px">Free</span><button onclick="showHome()" style="background:#fff;border:none;padding:8px 12px;border-radius:20px">✕ Close</button></div>
+<div style="display:flex;justify-content:center;margin:15px 0"><div style="background:#5a8aff;width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;border:3px solid #00e5ff">S</div></div>
+<h1 style="font-size:32px;margin:5px 0;text-align:center">Sanju Brother</h1>
+<p style="color:#aaa;text-align:center">Member since 2 December 2026</p>
+<h3>Track your Premium benefit usage</h3>
+<div style="background:#220a3a;padding:12px;border-radius:12px">
+<p>🎵 Ad-free songs <b style="float:right" id="adfree">0</b></p><hr style="border-color:#333">
+<p>🎧 Background play <b style="float:right" id="bgplay">0</b></p><hr style="border-color:#333">
+<p>📻 Listened on BALASAR MUSIC <b style="float:right" id="listened">0 min</b></p><hr style="border-color:#333">
+<p>📥 Songs downloaded <b style="float:right">0</b></p>
+</div>
+<h3 style="margin-top:20px">Premium badges</h3>
+<p style="color:#aaa;font-size:13px">Earn badges for reaching milestones</p>
+<div style="display:flex;gap:10px;overflow:auto">
+<div class="badge-box">🎧<br><b>First Beat</b><br><small id="badge1">Locked 🔒</small></div>
+<div class="badge-box" style="opacity:.7">🔥<br><b>Warming Up</b><br><small>1 / 10</small></div>
+<div class="badge-box" style="opacity:.7">🎵<br><b>Music Lover</b><br><small>1 / 50</small></div>
+</div>
+<h3 style="margin-top:20px">❄️ Winter achievements</h3>
+<p style="color:#aaa">Rank: ❄️ Snowflake • <span id="winterCount">0 / 17</span> unlocked. Tap the golden snowflakes and keep listening.</p>
+<div style="background:#333;height:10px;border-radius:10px;overflow:hidden"><div id="winterBar" style="background:linear-gradient(90deg,#00e5ff,#7b61ff);height:10px;width:0%"></div></div>
+<button onclick="unlockWinter()" style="width:100%;margin-top:10px;background:#00e5ff;border:none;padding:12px;border-radius:10px;font-weight:bold">❄️ Winter Snowflake Collect Karo</button>
+</div>
+</div>
+
+<!-- PLAYER + NAV -->
 <div class="player"><img id="pimg" src="https://i.ytimg.com/vi/Umqb9KENgmk/hqdefault.jpg"><div style="flex:1"><b id="pname">Gana Chuno</b><br><small>Balasar Music</small></div><button onclick="togglePlay()">⏸️</button><button>♡</button><button onclick="next()">⏭️</button></div>
 <div id="yt" style="display:none"></div>
+<div class="bottomnav"><div onclick="showHome()">🏠<br>Home</div><div>🔍<br>Search</div><div>📚<br>Library</div><div>❤️<br>Liked</div><div onclick="openMore()">☰<br>More</div></div>
 
-<div class="bottomnav"><div>🏠<br>Home</div><div>🔍<br>Search</div><div>📚<br>Library</div><div>❤️<br>Liked</div><div onclick="openMore()">☰<br>More</div></div>
-
+<!-- MORE MENU -->
 <div id="overlay" onclick="closeMore()"></div>
 <div id="more">
 <div style="width:60px;height:6px;background:#555;border-radius:10px;margin:0 auto 15px" onclick="closeMore()"></div>
 <div class="grid">
-<div class="box" onclick="alert('Settings khul gaya')"><span>⚙️</span>Settings</div>
-<div class="box"><span>🎛️</span>Player</div>
-<div class="box"><span>👑</span>Premium</div>
-<div class="box"><span>🤖</span>AI</div>
-<div class="box"><span>🕐</span>Recent</div>
-<div class="box"><span>⬇️</span>Uploads</div>
-<div class="box"><span>🎤</span>Lyrics</div>
-<div class="box"><span>🔗</span>Share</div>
-<div class="box"><span>📊</span>Stats</div>
-<div class="box"><span>⬆️</span>Backup</div>
-<div class="box"><span>⌨️</span>Shortcuts</div>
-<div class="box"><span>🧭</span>Discover</div>
-<div class="box"><span>🎙️</span>Podcasts</div>
-<div class="box"><span>🤖</span>AI Hub</div>
-<div class="box"><span>👥</span>Together</div>
-<div class="box"><span>📊</span>Summary</div>
-<div class="box"><span>🎨</span>Look</div>
-<div class="box"><span>🎵</span>Playlists</div>
-<div class="box"><span>➕</span>Add Music</div>
-<div class="box"><span>📱</span>Install app</div>
+<div class="box" onclick="showProfile()"><span>👤</span>Profile</div>
+<div class="box"><span>⚙️</span>Settings</div><div class="box"><span>🎛️</span>Player</div><div class="box"><span>👑</span>Premium</div>
+<div class="box"><span>🤖</span>AI</div><div class="box"><span>🕐</span>Recent</div><div class="box"><span>⬇️</span>Uploads</div><div class="box"><span>🎤</span>Lyrics</div>
+<div class="box"><span>🔗</span>Share</div><div class="box"><span>📊</span>Stats</div><div class="box"><span>⬆️</span>Backup</div><div class="box"><span>⌨️</span>Shortcuts</div>
+<div class="box"><span>🧭</span>Discover</div><div class="box"><span>🎙️</span>Podcasts</div><div class="box"><span>🤖</span>AI Hub</div><div class="box"><span>👥</span>Together</div>
+<div class="box"><span>📊</span>Summary</div><div class="box"><span>🎨</span>Look</div><div class="box"><span>🎵</span>Playlists</div><div class="box"><span>➕</span>Add Music</div>
 </div>
 <div class="row"><b>🌙 Sleep timer</b><div><span class="chip" onclick="alert('15 min me band hoga')">15m</span> <span class="chip">30m</span> <span class="chip">1h</span></div></div>
 <div class="row"><b>🎨 Accent</b><div><span class="dot" style="background:#c44dff" onclick="change('#c44dff')"></span><span class="dot" style="background:#33aaff" onclick="change('#33aaff')"></span><span class="dot" style="background:#ff4d7a" onclick="change('#ff4d7a')"></span><span class="dot" style="background:#2ecc71" onclick="change('#2ecc71')"></span><span class="dot" style="background:orange" onclick="change('orange')"></span></div></div>
@@ -86,16 +107,30 @@ body{background:#0a0f2a;color:#fff;font-family:Arial;margin:0;padding-bottom:140
 
 <script>
 let ganes=[{name:"Trending Songs 2026",singer:"Grow Music",id:"Umqb9KENgmk"},{name:"Brown Rang",singer:"Honey Singh",id:"1p8ADoR8JvY"},{name:"295",singer:"Sidhu Moose Wala",id:"_Bn1u0sLrZg"},{name:"Chaleya",singer:"Arijit Singh",id:"VAdGW7QDJiU"}];
-let cur=0;
+let cur=0, played=0, winter=0, winterOn=false;
 function render(list){document.getElementById('list').innerHTML=list.map((g,i)=>`<div class="song" onclick="play('${g.id}','${g.name}',${i})"><img src="https://i.ytimg.com/vi/${g.id}/hqdefault.jpg"><div style="flex:1"><b>${g.name}</b><br><small>${g.singer}</small></div><button>▶</button></div>`).join('');}
-function play(id,name,i){cur=i;document.getElementById('pname').innerText=name;document.getElementById('pimg').src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;document.getElementById('yt').innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay"></iframe>`;closeMore();}
+function play(id,name,i){cur=i;played++;document.getElementById('pname').innerText=name;document.getElementById('pimg').src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;document.getElementById('yt').innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay"></iframe>`;document.getElementById('bgplay').innerText=played;document.getElementById('listened').innerText=(played*3)+' min';if(played>=1){document.getElementById('badge1').innerText='Earned ✓';}closeMore();}
 function next(){cur=(cur+1)%ganes.length;play(ganes[cur].id,ganes[cur].name,cur)}
 function togglePlay(){document.getElementById('yt').innerHTML='';}
 function search(){let v=document.getElementById('s').value.toLowerCase();render(ganes.filter(g=>g.name.toLowerCase().includes(v)))}
 function openMore(){document.getElementById('more').style.display='block';document.getElementById('overlay').style.display='block';}
 function closeMore(){document.getElementById('more').style.display='none';document.getElementById('overlay').style.display='none';}
 function change(c){document.querySelector('.logo').style.color=c;}
+function showProfile(){closeMore();document.getElementById('homePage').style.display='none';document.getElementById('profilePage').style.display='block';window.scrollTo(0,0);}
+function showHome(){document.getElementById('profilePage').style.display='none';document.getElementById('homePage').style.display='block';}
+function unlockWinter(){if(winter<17){winter++;document.getElementById('winterCount').innerText=winter+' / 17';document.getElementById('winterBar').style.width=(winter/17*100)+'%';alert('❄️ Snowflake mil gaya! Ab '+winter+' / 17 ho gaya');}else{alert('Sab unlock ho gaya! Tu Winter King hai!');}}
+function winterMode(){winterOn=!winterOn;alert(winterOn?'❄️ Winter Mode ON - Ab sirf Baraf giregi':'🌸 Normal Mode - Ab Phool girenge');}
 render(ganes);
+// FOOL GIRNE WALA EFFECT - FINAL
+let foolsNormal=["🌸","🌺","🌹","💮","✨"];
+let foolsWinter=["❄️","☃️","❄️","✨","🌨️"];
+function girao(){
+let arr = winterOn ? foolsWinter : foolsNormal;
+let f=document.createElement("div");f.className="fall";f.innerText=arr[Math.floor(Math.random()*arr.length)];
+f.style.left=Math.random()*100+"vw";f.style.fontSize=(18+Math.random()*20)+"px";f.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(f);setTimeout(()=>{f.remove()},7000);
+}
+setInterval(girao,400);
 </script>
 </body>
   </html>
