@@ -1,55 +1,97 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hindi Dubbed Hub - Final Checked</title>
+<title>MY MUSIC - Apne Gane</title>
 <style>
-* {box-sizing:border-box}
-body{margin:0;color:white;font-family:Arial;text-align:center;overflow-x:hidden;background: linear-gradient(45deg,#0f0000,#1a0033,#000428,#420000,#0f2027);background-size:400% 400%;animation: bgMove 12s ease infinite}
-@keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.flower{position:fixed;top:-50px;z-index:999;pointer-events:none;font-size:24px;animation: girna linear infinite}
-@keyframes girna{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(360deg);opacity:0.7}}
-h1{color:#ffcc00;font-size:32px;padding:15px;text-shadow:0 0 15px #ffcc00, 0 0 30px #ff0000}
-h2{color:#00ff88;text-shadow:0 0 10px #00ff88}
-input{padding:13px;width:85%;border-radius:25px;border:2px solid #ffcc00;font-size:16px;background:rgba(255,255,255,0.9);outline:none;box-shadow:0 0 15px #ffcc00}
-.telegram-box{background:linear-gradient(135deg,#0088cc,#00c6ff);margin:15px auto;padding:20px;border-radius:20px;width:92%;max-width:600px;box-shadow:0 0 25px #0088cc;border:2px solid white}
-.telegram-box h2{color:white;text-shadow:none;font-size:24px;margin:5px}
-.join-btn{display:inline-block;background:white;color:#0088cc !important;padding:14px 30px;border-radius:30px;font-size:18px;font-weight:bold;text-decoration:none;box-shadow:0 5px 15px rgba(0,0,0,0.3);margin-top:10px}
-.float-tg{position:fixed;bottom:20px;right:20px;z-index:1001;background:#0088cc;color:white;padding:13px 18px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 0 20px #0088cc;border:2px solid white;font-size:15px}
-.box{display:inline-block;background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.25);margin:10px;padding:12px;border-radius:20px;width:210px;vertical-align:top;box-shadow:0 8px 25px rgba(0,0,0,0.6)}
-.box img{width:100%;border-radius:15px;height:290px;object-fit:cover;background:#333;border:2px solid #fff}
-.song-box{background:linear-gradient(135deg,rgba(255,0,170,0.4),rgba(0,150,255,0.4));border:1px solid #ff00aa}
-button{border:none;padding:9px 12px;border-radius:12px;margin:3px;font-weight:bold;cursor:pointer}
-.trailer{background:linear-gradient(45deg,#ff0000,#ff6600);color:white;box-shadow:0 0 10px #ff0000}
-.play-song{background:linear-gradient(45deg,#00ff88,#00ccff);color:black;padding:10px 20px;font-size:16px;box-shadow:0 0 12px #00ff88}
-.new{background:#00ff88;color:black;font-size:12px;padding:4px 9px;border-radius:10px;font-weight:bold}
-.my{background:#ff00aa;color:white;font-size:12px;padding:4px 9px;border-radius:10px}
-.fresh{background:#ffcc00;color:black;font-size:12px;padding:4px 9px;border-radius:10px;font-weight:bold}
-#player{display:none;background:rgba(0,0,0,0.97);padding:10px;position:fixed;top:0;left:0;width:100%;height:100%;z-index:1000}
-#player iframe{width:95%;height:70%;margin-top:20px;border:3px solid #ffcc00;border-radius:15px}
-.top-bar{background:rgba(0,0,0,0.6);padding:10px;border-bottom:2px solid #ffcc00;position:sticky;top:0;z-index:10}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; color: white; font-family: Arial, sans-serif; }
+header { background: linear-gradient(90deg, #00ff66, #00ccff); padding: 20px; text-align: center; color: black; position: sticky; top: 0; z-index: 10; }
+header h1 { font-size: 38px; }
+header p { font-size: 14px; font-weight: bold; }
+.search { text-align: center; margin: 20px; }
+.search input { width: 80%; max-width: 400px; padding: 12px; border-radius: 25px; border: 2px solid #00ff66; background: #111; color: white; outline: none; font-size: 16px; }
+.menu { text-align: center; margin: 10px; }
+.menu button { background: #222; color: white; border: 1px solid #00ff66; padding: 8px 15px; margin: 5px; border-radius: 20px; cursor: pointer; }
+.menu button:hover { background: #00ff66; color: black; }
+.container { display: flex; flex-wrap: wrap; justify-content: center; padding: 10px; }
+.card { background: #111; border: 1px solid #333; border-radius: 15px; width: 330px; margin: 12px; padding: 12px; text-align: center; }
+.card:hover { border-color: #00ff66; box-shadow: 0 0 20px #00ff6633; }
+.card h3 { margin: 10px 0 5px; }
+.card p { color: #aaa; font-size: 13px; margin-bottom: 10px; }
+.card iframe { width: 100%; height: 185px; border-radius: 10px; }
+footer { text-align: center; padding: 20px; color: #777; font-size: 13px; }
 </style>
 </head>
 <body>
-<div id="flowers"></div>
-<a class="float-tg" href="https://t.me/Anime_Chat_Group_Ultra" target="_blank">✈️ Join GC</a>
-<div class="top-bar">🌸🎬 <b>HINDI DUBBED HUB</b> 🌸 | 🔥 2026 NEW | 🎵 MY SONGS</div>
-<h1>🌸🎬 HINDI DUBBED HUB 🎬🌸</h1>
 
-<div class="telegram-box">
-<h2>✈️ Hamara Telegram Group Join Karo! ✈️</h2>
-<p>🔥 <b>Anime_Chat_Group_Ultra</b> 🔥<br>👉 Roz Naye Movie / Song / Trailer sabse pehle yahi milenge<br>👉 Anime Lovers se Baat Karo, Dost Banao, Masti Karo<br>👉 Apni Request Bhejo - Ham Wo Movie Add Kar Denge!<br><br><b>⚡ 1000+ Members - Abhi Join Karo, Maza Aayega! ⚡</b></p>
-<a class="join-btn" href="https://t.me/Anime_Chat_Group_Ultra" target="_blank">✈️ CLICK KARKE JOIN KARO ✈️</a>
-<br><small>Free Hai - 1 Second Me Join Ho Jayega</small>
+<header>
+<h1>🎵 MY MUSIC 🎵</h1>
+<p>APNE GANE • APNA STYLE • YAHI BAJEGA</p>
+</header>
+
+<div class="search">
+<input type="text" id="search" placeholder="🔍 Gana dhoondo... jaise Arijit, Honey Singh" onkeyup="searchGana()">
 </div>
 
-<p>✨ Phool Barsao - Naye Trailer + Mere Songs ✨</p>
-<input id="search" onkeyup="searchMovie()" placeholder="🔍 Search karo... Pyaade, King, Song">
-<div id="player"><button onclick="closePlayer()" style="background:white;padding:10px 20px">❌ Band Karo</button><br><iframe id="video" src="" allowfullscreen allow="autoplay"></iframe></div>
+<div class="menu">
+<button onclick="showAll()">Sab</button>
+<button onclick="filterGana('romantic')">❤️ Romantic</button>
+<button onclick="filterGana('party')">🥳 Party</button>
+<button onclick="filterGana('punjabi')">🔥 Punjabi</button>
+</div>
 
-<h2>🔥 FRESH TRAILER 🔥</h2>
-<div id="movies">
-<div class="box"><span class="fresh">KAL AAYA</span><img src="https://i.ytimg.com/vi/5M9LkuZ7Uhk/hqdefault.jpg"><h3>Pyaade - Jimmy Shergill</h3><p>⭐ Crime | 11 Dec 2026</p><button class="trailer" onclick="play('5M9LkuZ7Uhk')">▶ Trailer</button></div>
-<div class="box"><span class="new">2026 NEW</span><img src="https://i.ytimg.com/vi/Uu2QK9Z9X5E/hqdefault.jpg"><h3>KING - Shah Rukh Khan</h3><p>⭐ Action | 24 Dec 2026</p><button class="trailer" onclick="play('Uu2QK9Z9X5E')">▶ Trailer</button></div>
-<div class="box"><span class="new">2026 NEW</span><img src="https://i.ytimg.com/vi/ZHntHyfWEh4/hqdefault.jpg"><h3>Moonwalk - Prabhudeva</h3><p>⭐ Comedy | 24 Dec</p><button class="trailer" onclick="play('ZHntHyfWEh4')">▶ Trailer</button></div>
-<div class="box"><span class="new">2026 NEW</span><img src="https://i.ytimg.com/vi/hrJ6pXLE4Ro/hqdefault.jpg"><h3>Dalimb - Jitendra Kumar</h3><p>⭐ Thriller | 4 Dec ZEE5</p><button class="tra
+<div class="container" id="allGane">
+
+<div class="card romantic">
+<h3>Tum Hi Ho</h3><p>Arijit Singh • Romantic</p>
+<iframe src="https://www.youtube.com/embed/Umqb9KENgmk" allowfullscreen></iframe>
+</div>
+
+<div class="card romantic">
+<h3>Raabta</h3><p>Arijit Singh • Romantic</p>
+<iframe src="https://www.youtube.com/embed/z1D_R4AhuoY" allowfullscreen></iframe>
+</div>
+
+<div class="card party">
+<h3>Brown Rang</h3><p>Honey Singh • Party</p>
+<iframe src="https://www.youtube.com/embed/1p8ADoR8JvY" allowfullscreen></iframe>
+</div>
+
+<div class="card party">
+<h3>Desi Kalakaar</h3><p>Honey Singh • Party</p>
+<iframe src="https://www.youtube.com/embed/9B0U2M-3Pp0" allowfullscreen></iframe>
+</div>
+
+<div class="card punjabi">
+<h3>295</h3><p>Sidhu Moose Wala • Punjabi</p>
+<iframe src="https://www.youtube.com/embed/_Bn1u0sLrZg" allowfullscreen></iframe>
+</div>
+
+<div class="card punjabi">
+<h3>Same Beef</h3><p>Sidhu Moose Wala • Punjabi</p>
+<iframe src="https://www.youtube.com/embed/7YV8B-t1W0M" allowfullscreen></iframe>
+</div>
+
+</div>
+
+<footer>Made With ❤️ | MY MUSIC © 2026</footer>
+
+<script>
+function searchGana(){
+let input = document.getElementById('search').value.toLowerCase();
+let cards = document.getElementsByClassName('card');
+for(let c of cards){ c.style.display = c.innerText.toLowerCase().includes(input) ? 'block' : 'none'; }
+}
+function filterGana(cat){
+let cards = document.getElementsByClassName('card');
+for(let c of cards){ c.style.display = c.classList.contains(cat) ? 'block' : 'none'; }
+}
+function showAll(){
+let cards = document.getElementsByClassName('card');
+for(let c of cards){ c.style.display = 'block'; }
+}
+</script>
+</body>
+</html>
