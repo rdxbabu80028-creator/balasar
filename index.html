@@ -1,97 +1,101 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MY MUSIC - Apne Gane</title>
+<title>BALASAR MUSIC</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #000; color: white; font-family: Arial, sans-serif; }
-header { background: linear-gradient(90deg, #00ff66, #00ccff); padding: 20px; text-align: center; color: black; position: sticky; top: 0; z-index: 10; }
-header h1 { font-size: 38px; }
-header p { font-size: 14px; font-weight: bold; }
-.search { text-align: center; margin: 20px; }
-.search input { width: 80%; max-width: 400px; padding: 12px; border-radius: 25px; border: 2px solid #00ff66; background: #111; color: white; outline: none; font-size: 16px; }
-.menu { text-align: center; margin: 10px; }
-.menu button { background: #222; color: white; border: 1px solid #00ff66; padding: 8px 15px; margin: 5px; border-radius: 20px; cursor: pointer; }
-.menu button:hover { background: #00ff66; color: black; }
-.container { display: flex; flex-wrap: wrap; justify-content: center; padding: 10px; }
-.card { background: #111; border: 1px solid #333; border-radius: 15px; width: 330px; margin: 12px; padding: 12px; text-align: center; }
-.card:hover { border-color: #00ff66; box-shadow: 0 0 20px #00ff6633; }
-.card h3 { margin: 10px 0 5px; }
-.card p { color: #aaa; font-size: 13px; margin-bottom: 10px; }
-.card iframe { width: 100%; height: 185px; border-radius: 10px; }
-footer { text-align: center; padding: 20px; color: #777; font-size: 13px; }
+body{background:#0a0f2a;color:#fff;font-family:Arial;margin:0;padding-bottom:140px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px}
+.logo{font-weight:900;font-size:22px;color:#c86bff}.logo span{color:#fff}
+.pill{background:#a5e3ff;color:#000;padding:8px 14px;border-radius:20px;font-weight:bold}
+.pill2{background:#e8c8ff;color:#000;padding:8px 14px;border-radius:20px;font-weight:bold}
+.search{margin:10px;display:flex;background:#16204a;border-radius:25px;padding:5px}
+.search input{flex:1;background:transparent;border:none;color:#fff;padding:10px;outline:none;font-size:16px}
+.search button{background:#2a3a6b;border:none;color:#fff;padding:10px 15px;border-radius:20px}
+.icons{display:flex;justify-content:space-around;margin:10px}
+.icons div{background:#16204a;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.banner{margin:12px;border-radius:15px;overflow:hidden;position:relative}
+.banner img{width:100%;height:240px;object-fit:cover}
+.banner h2{position:absolute;bottom:35px;left:12px;margin:0}
+.banner p{position:absolute;bottom:10px;left:12px;color:#ddd;font-size:13px}
+.engine{margin:12px;background:linear-gradient(135deg,#2a0a4a,#6a1b9a);border-radius:15px;padding:20px}
+.engine h1{font-size:40px;margin:5px 0;font-style:italic}.engine h1 span{color:#ff3dff}
+.song{display:flex;gap:10px;margin:12px;background:#16204a;border-radius:15px;padding:10px;align-items:center}
+.song img{width:70px;height:70px;border-radius:10px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#0a0f2a;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333;z-index:20}
+.bottomnav div{text-align:center;font-size:12px;cursor:pointer}
+.player{position:fixed;bottom:62px;left:10px;right:10px;background:#1a1a2e;border-radius:20px;padding:10px;display:flex;align-items:center;gap:10px;z-index:19}
+.player img{width:55px;height:55px;border-radius:10px}
+.player button{width:42px;height:42px;border-radius:50%;border:none;font-size:18px}
+/* MORE MENU */
+#more{position:fixed;bottom:0;left:0;right:0;background:#1e0f35;border-radius:25px 25px 0 0;padding:15px;padding-bottom:90px;z-index:30;display:none;max-height:85vh;overflow-y:auto}
+#more .grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+#more .box{background:#2b2547;border-radius:15px;padding:14px 5px;text-align:center;font-size:13px}
+#more .box span{font-size:26px;display:block;margin-bottom:5px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:18px 5px}
+.chip{background:#2b2547;padding:8px 15px;border-radius:20px}
+.dot{width:40px;height:40px;border-radius:50%;display:inline-block;margin:0 4px}
+.toggle{background:#7fd8ff;color:#000;padding:8px 18px;border-radius:20px;font-weight:bold;border:none}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:25}
 </style>
 </head>
 <body>
 
-<header>
-<h1>🎵 MY MUSIC 🎵</h1>
-<p>APNE GANE • APNA STYLE • YAHI BAJEGA</p>
-</header>
+<div class="top"><div class="logo">🎵 BALASAR<br><span>MUSIC</span></div><div class="pill">🏠 Home</div><div>🔍 Search</div><div class="pill2">⚡ BalasarAPI</div></div>
+<div class="search"><input id="s" onkeyup="search()" placeholder="Chill music"><button>🔍</button><button>🎤</button></div>
+<div class="icons"><div>🎛️</div><div>👑</div><div onclick="openMore()">⚙️</div><div>☀️</div><div>❄️</div><div>🤖</div><div style="background:#7b61ff">S</div></div>
+<div class="banner" onclick="play('Umqb9KENgmk','Trending Songs 2026',0)"><img src="https://i.ytimg.com/vi/Umqb9KENgmk/hqdefault.jpg"><h2>Trending Songs 2026 ❤️</h2><p>Best Hindi Love Songs | Latest Playlist</p></div>
+<div class="engine"><p>■ FULL AUDIO ENGINE</p><p>♫ Welcome to</p><h1>BALASAR <span>MUSIC</span></h1><p>Feel the Music • Live the Vibes ♫</p></div>
+<div id="list"></div>
 
-<div class="search">
-<input type="text" id="search" placeholder="🔍 Gana dhoondo... jaise Arijit, Honey Singh" onkeyup="searchGana()">
+<div class="player"><img id="pimg" src="https://i.ytimg.com/vi/Umqb9KENgmk/hqdefault.jpg"><div style="flex:1"><b id="pname">Gana Chuno</b><br><small>Balasar Music</small></div><button onclick="togglePlay()">⏸️</button><button>♡</button><button onclick="next()">⏭️</button></div>
+<div id="yt" style="display:none"></div>
+
+<div class="bottomnav"><div>🏠<br>Home</div><div>🔍<br>Search</div><div>📚<br>Library</div><div>❤️<br>Liked</div><div onclick="openMore()">☰<br>More</div></div>
+
+<div id="overlay" onclick="closeMore()"></div>
+<div id="more">
+<div style="width:60px;height:6px;background:#555;border-radius:10px;margin:0 auto 15px" onclick="closeMore()"></div>
+<div class="grid">
+<div class="box" onclick="alert('Settings khul gaya')"><span>⚙️</span>Settings</div>
+<div class="box"><span>🎛️</span>Player</div>
+<div class="box"><span>👑</span>Premium</div>
+<div class="box"><span>🤖</span>AI</div>
+<div class="box"><span>🕐</span>Recent</div>
+<div class="box"><span>⬇️</span>Uploads</div>
+<div class="box"><span>🎤</span>Lyrics</div>
+<div class="box"><span>🔗</span>Share</div>
+<div class="box"><span>📊</span>Stats</div>
+<div class="box"><span>⬆️</span>Backup</div>
+<div class="box"><span>⌨️</span>Shortcuts</div>
+<div class="box"><span>🧭</span>Discover</div>
+<div class="box"><span>🎙️</span>Podcasts</div>
+<div class="box"><span>🤖</span>AI Hub</div>
+<div class="box"><span>👥</span>Together</div>
+<div class="box"><span>📊</span>Summary</div>
+<div class="box"><span>🎨</span>Look</div>
+<div class="box"><span>🎵</span>Playlists</div>
+<div class="box"><span>➕</span>Add Music</div>
+<div class="box"><span>📱</span>Install app</div>
 </div>
-
-<div class="menu">
-<button onclick="showAll()">Sab</button>
-<button onclick="filterGana('romantic')">❤️ Romantic</button>
-<button onclick="filterGana('party')">🥳 Party</button>
-<button onclick="filterGana('punjabi')">🔥 Punjabi</button>
+<div class="row"><b>🌙 Sleep timer</b><div><span class="chip" onclick="alert('15 min me band hoga')">15m</span> <span class="chip">30m</span> <span class="chip">1h</span></div></div>
+<div class="row"><b>🎨 Accent</b><div><span class="dot" style="background:#c44dff" onclick="change('#c44dff')"></span><span class="dot" style="background:#33aaff" onclick="change('#33aaff')"></span><span class="dot" style="background:#ff4d7a" onclick="change('#ff4d7a')"></span><span class="dot" style="background:#2ecc71" onclick="change('#2ecc71')"></span><span class="dot" style="background:orange" onclick="change('orange')"></span></div></div>
+<div class="row"><b>📳 Haptic feedback</b><button class="toggle" onclick="this.innerText=this.innerText=='On'?'Off':'On'">On</button></div>
+<div class="row"><b>⌨️ Lyrics typing effect</b><button class="toggle" onclick="this.innerText=this.innerText=='On'?'Off':'On'">On</button></div>
 </div>
-
-<div class="container" id="allGane">
-
-<div class="card romantic">
-<h3>Tum Hi Ho</h3><p>Arijit Singh • Romantic</p>
-<iframe src="https://www.youtube.com/embed/Umqb9KENgmk" allowfullscreen></iframe>
-</div>
-
-<div class="card romantic">
-<h3>Raabta</h3><p>Arijit Singh • Romantic</p>
-<iframe src="https://www.youtube.com/embed/z1D_R4AhuoY" allowfullscreen></iframe>
-</div>
-
-<div class="card party">
-<h3>Brown Rang</h3><p>Honey Singh • Party</p>
-<iframe src="https://www.youtube.com/embed/1p8ADoR8JvY" allowfullscreen></iframe>
-</div>
-
-<div class="card party">
-<h3>Desi Kalakaar</h3><p>Honey Singh • Party</p>
-<iframe src="https://www.youtube.com/embed/9B0U2M-3Pp0" allowfullscreen></iframe>
-</div>
-
-<div class="card punjabi">
-<h3>295</h3><p>Sidhu Moose Wala • Punjabi</p>
-<iframe src="https://www.youtube.com/embed/_Bn1u0sLrZg" allowfullscreen></iframe>
-</div>
-
-<div class="card punjabi">
-<h3>Same Beef</h3><p>Sidhu Moose Wala • Punjabi</p>
-<iframe src="https://www.youtube.com/embed/7YV8B-t1W0M" allowfullscreen></iframe>
-</div>
-
-</div>
-
-<footer>Made With ❤️ | MY MUSIC © 2026</footer>
 
 <script>
-function searchGana(){
-let input = document.getElementById('search').value.toLowerCase();
-let cards = document.getElementsByClassName('card');
-for(let c of cards){ c.style.display = c.innerText.toLowerCase().includes(input) ? 'block' : 'none'; }
-}
-function filterGana(cat){
-let cards = document.getElementsByClassName('card');
-for(let c of cards){ c.style.display = c.classList.contains(cat) ? 'block' : 'none'; }
-}
-function showAll(){
-let cards = document.getElementsByClassName('card');
-for(let c of cards){ c.style.display = 'block'; }
-}
+let ganes=[{name:"Trending Songs 2026",singer:"Grow Music",id:"Umqb9KENgmk"},{name:"Brown Rang",singer:"Honey Singh",id:"1p8ADoR8JvY"},{name:"295",singer:"Sidhu Moose Wala",id:"_Bn1u0sLrZg"},{name:"Chaleya",singer:"Arijit Singh",id:"VAdGW7QDJiU"}];
+let cur=0;
+function render(list){document.getElementById('list').innerHTML=list.map((g,i)=>`<div class="song" onclick="play('${g.id}','${g.name}',${i})"><img src="https://i.ytimg.com/vi/${g.id}/hqdefault.jpg"><div style="flex:1"><b>${g.name}</b><br><small>${g.singer}</small></div><button>▶</button></div>`).join('');}
+function play(id,name,i){cur=i;document.getElementById('pname').innerText=name;document.getElementById('pimg').src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;document.getElementById('yt').innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay"></iframe>`;closeMore();}
+function next(){cur=(cur+1)%ganes.length;play(ganes[cur].id,ganes[cur].name,cur)}
+function togglePlay(){document.getElementById('yt').innerHTML='';}
+function search(){let v=document.getElementById('s').value.toLowerCase();render(ganes.filter(g=>g.name.toLowerCase().includes(v)))}
+function openMore(){document.getElementById('more').style.display='block';document.getElementById('overlay').style.display='block';}
+function closeMore(){document.getElementById('more').style.display='none';document.getElementById('overlay').style.display='none';}
+function change(c){document.querySelector('.logo').style.color=c;}
+render(ganes);
 </script>
 </body>
-</html>
+  </html>
